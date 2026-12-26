@@ -1,0 +1,58 @@
+---
+import Poziv from '../../components/Poziv.astro';
+import Osnova from '../../layouts/Osnova.astro';
+import { TEKST } from '../../lib/jezik.ts';
+import { oMeni } from '../../lib/omeni.ts';
+import { jezikStranice, PREFIKSI, put, url } from '../../lib/podaci.ts';
+
+export const getStaticPaths = () => PREFIKSI.map((jezik) => ({ params: { jezik } }));
+
+const jezik = jezikStranice(Astro.url);
+const t = TEKST[jezik];
+const { ime, slika, iskustvo, uvod, filmovi, oblasti, saradnja } = oMeni(jezik);
+---
+
+<Osnova naslov={ime ?? t.oMeni} opis={uvod} slika={slika && url(slika)}>
+  <div class:list={['okvir blok o-meni', { 'sa-slikom': slika }]}>
+    <div>
+      {ime && <p class="o-meni-ime">{ime}</p>}
+      <h1>{iskustvo ?? t.oMeni}</h1>
+      <p>{uvod}</p>
+      <div class="dugmad">
+        <a class="dugme" href={put('/kontakt/', jezik)}>{t.naruci}</a>
+        <a class="dugme obrub" href={put('/snimci/', jezik)}>{t.pogledajRadove}</a>
+      </div>
+    </div>
+    {slika && <img src={url(slika)} alt={ime ?? ''} />}
+  </div>
+
+  {filmovi.length > 0 && (
+    <section class="svetlo blok">
+      <div class="okvir">
+        <h2>{t.nagradjeni}</h2>
+        <ul class="filmovi">
+          {filmovi.map((f) => (
+            <li>
+              {f.nagrada && <p class="nagrada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v2h3v3a5 5 0 0 1-4.4 5A6 6 0 0 1 13 15.9V19h4v2H7v-2h4v-3.1A6 6 0 0 1 7.400 13 5 5 0 0 1 3 8V5h3zm0 4H5v1a3 3 0 0 0 1 2.200zm12 0v3.200A3 3 0 0 0 19 8V7z" /></svg>{f.nagrada}</p>}
+              <h3>{f.naziv}</h3>
+              <p>{f.opis}</p>
+              {(f.imdb || f.vest) && (
+                <p class="film-linkovi">
+                  {f.imdb && <a href={f.imdb} aria-label={`IMDb: ${f.naziv}`}>IMDb</a>}
+                  {f.vest && <a href={f.vest} aria-label={`${t.vestONagradi}: ${f.naziv}`}>{t.vestONagradi}</a>}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <div class="okvir blok o-radu">
+    {oblasti.length > 0 && <section><h2>{t.staRadim}</h2><ul>{oblasti.map((o) => <li>{o}</li>)}</ul></section>}
+    {saradnja.length > 0 && <section><h2>{t.radioZa}</h2><ul>{saradnja.map((s) => <li>{s}</li>)}</ul></section>}
+  </div>
+
+  <Poziv />
+</Osnova>

@@ -1,0 +1,67 @@
+{
+  "ime": "",
+  "slika": "",
+  "iskustvo": "Preko 30 godina iskustva",
+  "iskustvoEn": "Over 30 years of experience",
+  "uvod": "Radim u sportskom novinarstvu, TV produkciji i video montaži: u štampi, na televiziji i na digitalnim platformama. Karijeru sam gradio od novinarstva do realizacije i montaže kompleksnih TV i dokumentarnih projekata.",
+  "uvodEn": "I work in sports journalism, TV production and video editing, across print, television and digital platforms. I started out as a journalist and went on to produce and edit complex TV and documentary projects.",
+  "filmovi": [
+    {
+      "naziv": "1:0 – Zvezdino prvo finale",
+      "nazivEn": "1:0 – Red Star's First Final",
+      "nagrada": "Gran pri",
+      "nagradaEn": "Grand Prix",
+      "opis": "Međunarodni festival sportskog filma, Zlatibor 2019. Film je učestvovao i na završnom festivalu u Milanu.",
+      "opisEn": "International Sports Film Festival, Zlatibor 2019. The film also took part in the final festival in Milan.",
+      "imdb": "https://www.imdb.com/title/tt12144444/",
+      "vest": "https://zlatibor.rs/vest/festival-sportskog-filma-zlatibor-gran-pri-filmu-10-zvezdino-prvo-finale"
+    },
+    {
+      "naziv": "Kobrin put do zvezda",
+      "nazivEn": "Cobra's Way to the Stars",
+      "nagrada": "Najbolji film o sportskoj ličnosti",
+      "nagradaEn": "Best film about a sports personality",
+      "opis": "Međunarodni festival sportskog filma, Zlatibor 2023. Dokumentarni film o Darku Pančevu.",
+      "opisEn": "International Sports Film Festival, Zlatibor 2023. A documentary about Darko Pančev.",
+      "imdb": "https://www.imdb.com/title/tt36608447/",
+      "vest": "https://sportklub.n1info.rs/fudbal/fudbal-ostalo/kobrin-put-do-zvezda-najbolji-film-o-licnosti-u-sportu/"
+    }
+  ],
+  "oblasti": [
+    {
+      "naziv": "TV i dokumentarna montaža",
+      "nazivEn": "TV and documentary editing"
+    },
+    {
+      "naziv": "Sportski sadržaj i storytelling",
+      "nazivEn": "Sports content and storytelling"
+    },
+    {
+      "naziv": "Rad sa arhivom i kompleksnim materijalom",
+      "nazivEn": "Archive footage and complex material"
+    },
+    {
+      "naziv": "Produkcija i postprodukcija",
+      "nazivEn": "Production and post-production"
+    }
+  ],
+  "saradnja": [
+    {
+      "naziv": "RTS"
+    },
+    {
+      "naziv": "Sport Klub"
+    },
+    {
+      "naziv": "SD Crvena zvezda",
+      "nazivEn": "Red Star Belgrade"
+    },
+    {
+      "naziv": "Sportski savez Srbije",
+      "nazivEn": "Sports Association of Serbia"
+    },
+    {
+      "naziv": "Mozzart"
+    }
+  ]
+}

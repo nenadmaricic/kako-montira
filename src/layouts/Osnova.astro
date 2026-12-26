@@ -21,6 +21,7 @@ const naDrugom = put(zajednicka ? '/' : bezJezika, drugi);
 const meni = [
   [t.snimci, put('/snimci/', jezik)],
   [t.igraci, put('/igraci/', jezik)],
+  [t.oMeni, put('/o-meni/', jezik)],
 ];
 const kontakt = put('/kontakt/', jezik);
 const instagram = instagramIme();
@@ -55,7 +56,7 @@ const verzija = process.env.VERZIJA;
         <a class="logo" href={put('/', jezik)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>Kako montira</a>
         <nav aria-label={t.glavniMeni}>
           {meni.map(([ime, putanja]) => (
-            <a href={putanja} aria-current={ovde === putanja ? 'page' : ovde.startsWith(putanja) ? 'true' : undefined}>{ime}</a>
+            <a href={putanja} class:list={{ 'samo-siroko': ime === t.oMeni }} aria-current={ovde === putanja ? 'page' : ovde.startsWith(putanja) ? 'true' : undefined}>{ime}</a>
           ))}
           <a class="dugme" href={kontakt} aria-current={ovde === kontakt ? 'page' : undefined}>{t.naruci}</a>
           <a class="jezik" href={naDrugom} hreflang={drugi} lang={drugi === 'sr' ? 'sr-Latn' : 'en'} aria-label={t.drugiJezik}>{drugi.toUpperCase()}</a>
