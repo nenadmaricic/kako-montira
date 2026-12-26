@@ -1,10 +1,13 @@
 ---
+import IkonaSporta from '../../components/IkonaSporta.astro';
 import KarticaIgraca from '../../components/KarticaIgraca.astro';
 import KarticaSnimka from '../../components/KarticaSnimka.astro';
 import Klizac from '../../components/Klizac.astro';
+import Poziv from '../../components/Poziv.astro';
+import Usluge from '../../components/Usluge.astro';
 import Traka from '../../components/Traka.astro';
 import Osnova from '../../layouts/Osnova.astro';
-import { brojIgraca, prevedi, TEKST } from '../../lib/jezik.ts';
+import { brojIgraca, iskustvo, NAZIV_GRUPE, prevedi, TEKST } from '../../lib/jezik.ts';
 import { SPORTOVI } from '../../lib/liste.ts';
 import { jezikStranice, PREFIKSI, put, sviIgraci, sviSnimci } from '../../lib/podaci.ts';
 import { podesavanja } from '../../lib/podesavanja.ts';
@@ -17,26 +20,30 @@ const naslov = (jezik === 'en' && podesavanja.naslovEn) || podesavanja.naslov;
 const opis = (jezik === 'en' && podesavanja.opisEn) || podesavanja.opis;
 const [igraci, snimci] = await Promise.all([sviIgraci(), sviSnimci()]);
 
-// Klizač: prvo izdvojeni, pa najnoviji. Traka ispod nastavlja sa ostalima.
-const uKlizacu = [...snimci.filter((s) => s.podaci.izdvojen), ...snimci.filter((s) => !s.podaci.izdvojen)].slice(0, 5);
-const najnoviji = snimci.filter((s) => !uKlizacu.includes(s)).slice(0, 12);
+// Prvi ekran: prvo izdvojeni, pa najnoviji. Redovi ispod ne ponavljaju iste snimke.
+const uKlizacu = [...snimci.filter((s) => s.podaci.izdvojen), ...snimci.filter((s) => !s.podaci.izdvojen)].slice(0, 4);
+const ostali = snimci.filter((s) => !uKlizacu.includes(s));
+const trenuci = ostali.filter((s) => s.podaci.tip === 'Najbolji trenuci').slice(0, 12);
+const najnoviji = ostali.filter((s) => !trenuci.includes(s)).slice(0, 12);
 // Prvo igrači sa najnovijim snimcima, zatim oni bez snimaka.
 const naPocetnoj = [...new Set([...snimci.map((s) => s.igrac), ...igraci])].slice(0, 14);
 const sportovi = SPORTOVI.map((ime) => ({ ime, broj: igraci.filter((i) => i.data.sport === ime).length })).filter((s) => s.broj > 0);
 ---
 
 <Osnova>
-  {uKlizacu.length > 0 && <Klizac snimci={uKlizacu} />}
+  <Klizac naslov={naslov} opis={opis} snimci={uKlizacu} />
 
-  <section class="uvod">
-    <div class="okvir">
-      <div>
-        <h1>{naslov}</h1>
-        <p>{opis}</p>
-      </div>
+  <section class="svetlo blok">
+    <div class="okvir iskustvo">
+      {snimci.length > 0 && <h2>{iskustvo(snimci.at(-1)!.podaci.datum.getUTCFullYear(), snimci.length, igraci.length, jezik)}</h2>}
       <ul class="sportovi">
         {sportovi.map((s) => (
-          <li><a href={`${put('/igraci/', jezik)}?sport=${encodeURIComponent(s.ime)}`}><strong>{prevedi(s.ime, jezik)}</strong> {brojIgraca(s.broj, jezik)}</a></li>
+          <li data-boja={s.ime}>
+            <a href={`${put('/igraci/', jezik)}?sport=${encodeURIComponent(s.ime)}`}>
+              <IkonaSporta sport={s.ime} />
+              <span><strong>{prevedi(s.ime, jezik)}</strong>{brojIgraca(s.broj, jezik)}</span>
+            </a>
+          </li>
         ))}
       </ul>
     </div>
@@ -48,7 +55,17 @@ const sportovi = SPORTOVI.map((ime) => ({ ime, broj: igraci.filter((i) => i.data
     </Traka>
   )}
 
-  <Traka naslov={t.igraci} link={put('/igraci/', jezik)} linkTekst={t.sviIgraci} klasa="traka-igraca">
+  <Usluge snimci={snimci} />
+
+  <Traka naslov={t.album} link={put('/igraci/', jezik)} linkTekst={t.sviIgraci} klasa="traka-igraca">
     {naPocetnoj.map((i) => <KarticaIgraca igrac={i} snimci={snimci.filter((s) => s.igrac.id === i.id)} />)}
   </Traka>
+
+  {trenuci.length > 0 && (
+    <Traka naslov={NAZIV_GRUPE[jezik]['Najbolji trenuci']} link={`${put('/snimci/', jezik)}?tip=${encodeURIComponent('Najbolji trenuci')}`} linkTekst={t.prikaziSve} klasa="traka-snimaka">
+      {trenuci.map((s) => <KarticaSnimka snimak={s} />)}
+    </Traka>
+  )}
+
+  <Poziv />
 </Osnova>

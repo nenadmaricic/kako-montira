@@ -18,8 +18,29 @@ const sr = {
   kopirajRucno: 'Kopiraj iz adrese',
   zatvori: 'Zatvori',
   najnoviji: 'Najnoviji snimci',
-  pusti: 'Pusti snimak',
-  izdvojeno: 'Izdvojeni snimci',
+  izdvojeno: 'Izdvojeni radovi',
+  naruci: 'Naruči montažu',
+  pogledajRadove: 'Pogledaj radove',
+  album: 'Album igrača',
+  prikaziSve: 'Prikaži sve',
+  slicni: 'Slični igrači',
+  najnovijiSnimak: 'Najnoviji snimak',
+  zaIgrace: {
+    naslov: 'Za mlade igrače',
+    opis: 'Video koji možeš da pošalješ klubu, agentu ili koledžu.',
+    stavke: ['Highlights cele sezone ili jedne utakmice', 'Visina, pozicija i godište na početku videa', 'Označen si u akciji, pa se odmah vidi ko igra'],
+  },
+  zaKlubove: {
+    naslov: 'Za klubove i škole',
+    opis: 'Pokaži roditeljima i drugim klubovima kako tvoji igrači napreduju.',
+    stavke: ['Highlights za svakog igrača', 'Promo video za klub, kamp ili turnir', 'Isti izgled videa za celu ekipu'],
+  },
+  pozivNaslov: 'Imaš snimke sa utakmica?',
+  pozivTekst: 'Pošalji ih, a montažu prepusti iskusnom montažeru.',
+  kontaktOpis: 'Piši na Instagram i reci kakav video ti treba.',
+  pisiInstagram: 'Piši na Instagram',
+  posalji: 'Šta da pošalješ',
+  posaljiLista: ['Link do snimaka sa utakmica', 'Ime igrača, sport i broj dresa', 'Za koga je video: klub, agent, koledž ili mreže', 'Do kada ti treba', 'Ako je igrač maloletan, neka piše roditelj ili klub'],
   pauza: 'Zaustavi smenjivanje',
   nastavi: 'Nastavi smenjivanje',
   nazad: 'Nazad',
@@ -66,8 +87,29 @@ const en: typeof sr = {
   kopirajRucno: 'Copy it from the address bar',
   zatvori: 'Close',
   najnoviji: 'Latest videos',
-  pusti: 'Play video',
-  izdvojeno: 'Featured videos',
+  izdvojeno: 'Featured work',
+  naruci: 'Order a video',
+  pogledajRadove: 'See the work',
+  album: 'Player album',
+  prikaziSve: 'Show all',
+  slicni: 'Similar players',
+  najnovijiSnimak: 'Latest video',
+  zaIgrace: {
+    naslov: 'For young players',
+    opis: 'A video you can send to a club, an agent or a college.',
+    stavke: ['Highlights from a full season or a single game', 'Height, position and year of birth at the start', 'You are marked in the play, so it is clear who to watch'],
+  },
+  zaKlubove: {
+    naslov: 'For clubs and academies',
+    opis: 'Show parents and other clubs how your players are developing.',
+    stavke: ['Highlights for every player', 'A promo video for your club, camp or tournament', 'One consistent look for the whole team'],
+  },
+  pozivNaslov: 'Got game footage?',
+  pozivTekst: 'Send it over and leave the editing to an experienced editor.',
+  kontaktOpis: 'Send a message on Instagram and say what kind of video you need.',
+  pisiInstagram: 'Message on Instagram',
+  posalji: 'What to send',
+  posaljiLista: ['A link to your game footage', 'Player name, sport and jersey number', 'Who the video is for: a club, an agent, a college or social media', 'When you need it', 'If the player is a minor, a parent or the club should write'],
   pauza: 'Pause slideshow',
   nastavi: 'Resume slideshow',
   nazad: 'Back',
@@ -133,6 +175,10 @@ export const NAZIV_GRUPE: Record<Jezik, Record<Tip, string>> = {
   sr: { Highlights: 'Highlights', 'Najbolji trenuci': 'Najbolji trenuci', Mixtape: 'Mixtape', Utakmica: 'Cele utakmice', Sezona: 'Sezone' },
   en: { Highlights: 'Highlights', 'Najbolji trenuci': 'Best moments', Mixtape: 'Mixtapes', Utakmica: 'Full games', Sezona: 'Seasons' },
 };
+
+/** Na primer: "Od 2017. godine: 82 snimka, 60 igrača". Godina je iz najstarijeg snimka na sajtu. */
+export const iskustvo = (odGodine: number, snimaka: number, igraca: number, jezik: Jezik): string =>
+  `${jezik === 'en' ? `Since ${odGodine}` : `Od ${odGodine}. godine`}: ${brojSnimaka(snimaka, jezik)}, ${brojIgraca(igraca, jezik)}`;
 
 export const prevedi = (vrednost: string, jezik: Jezik): string => (jezik === 'en' ? (PREVOD[vrednost] ?? vrednost) : vrednost);
 

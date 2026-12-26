@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Jezik } from './jezik.ts';
+import { podesavanja } from './podesavanja.ts';
 import { SPORTOVI } from './liste.ts';
 import { procitajVideo, type Video } from './video.ts';
 
@@ -20,6 +21,8 @@ export const put = (putanja: string, jezik: Jezik): string => url((jezik === 'en
 
 const pocetakEn = url('/en/');
 export const jezikStranice = (adresa: URL): Jezik => (adresa.pathname.startsWith(pocetakEn) ? 'en' : 'sr');
+
+export const instagramIme = (): string | undefined => podesavanja.instagram?.replace(/^@/, '') || undefined;
 
 /** Za getStaticPaths: srpska verzija nema prefiks. */
 export const PREFIKSI = [undefined, 'en'] as const;

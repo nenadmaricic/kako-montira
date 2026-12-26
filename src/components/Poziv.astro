@@ -1,0 +1,15 @@
+---
+import { TEKST } from '../lib/jezik.ts';
+import { jezikStranice, put } from '../lib/podaci.ts';
+
+// Poziv na saradnju, na dnu početne i profila igrača.
+const jezik = jezikStranice(Astro.url);
+const t = TEKST[jezik];
+---
+
+<section class="poziv">
+  <div class="okvir">
+    <div><h2>{t.pozivNaslov}</h2><p>{t.pozivTekst}</p></div>
+    <a class="dugme belo" href={put('/kontakt/', jezik)}>{t.naruci}</a>
+  </div>
+</section>

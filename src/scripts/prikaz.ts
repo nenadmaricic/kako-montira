@@ -27,13 +27,13 @@ for (const red of document.querySelectorAll<HTMLElement>('.red')) {
   new ResizeObserver(osvezi).observe(traka);
 }
 
-// Klizač na početnoj
+// Prvi ekran: izdvojeni radovi se smenjuju u pozadini
 const klizac = document.querySelector<HTMLElement>('.klizac');
-const izbor = klizac?.querySelector<HTMLElement>('.klizac-izbor');
-if (klizac && izbor) {
-  const kadrovi = [...klizac.querySelectorAll<HTMLElement>('.kadar')];
-  const dugmad = [...izbor.querySelectorAll<HTMLButtonElement>('[data-kadar]')];
-  const pauza = izbor.querySelector<HTMLButtonElement>('.pauza')!;
+const pauza = klizac?.querySelector<HTMLButtonElement>('.pauza');
+const stavke = [...(klizac?.querySelectorAll<HTMLElement>('.stavka') ?? [])];
+const kadrovi = [...(klizac?.querySelectorAll<HTMLElement>('.kadar') ?? [])];
+if (klizac && pauza && stavke.length > 1 && kadrovi.length === stavke.length) {
+  const program = klizac.querySelector<HTMLElement>('.program')!;
   const plejer = document.querySelector<HTMLDialogElement>('#plejer')!;
   const TRAJE = 7000;
   let trenutni = 0;
@@ -42,38 +42,34 @@ if (klizac && izbor) {
   let stoji = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const prikazi = (novi: number) => {
-    trenutni = (novi + kadrovi.length) % kadrovi.length;
+    trenutni = novi % stavke.length;
     proslo = 0;
-    kadrovi.forEach((k, i) => {
-      k.classList.toggle('aktivan', i === trenutni);
-      k.inert = i !== trenutni;
-    });
-    dugmad.forEach((d, i) => {
-      if (i === trenutni) d.setAttribute('aria-current', 'true');
-      else d.removeAttribute('aria-current');
-      d.style.setProperty('--napredak', '0');
-    });
+    for (const red of [kadrovi, stavke]) red.forEach((el, i) => el.classList.toggle('aktivan', i === trenutni));
+    stavke.forEach((s) => s.style.setProperty('--napredak', '0'));
   };
   const oznaciPauzu = () => {
-    izbor.classList.toggle('stoji', stoji);
+    program.classList.toggle('stoji', stoji);
     pauza.setAttribute('aria-label', (stoji ? pauza.dataset.nastavi : pauza.dataset.pauza)!);
   };
   const korak = (sada: number) => {
-    // Ne smenjuje dok neko čita, bira tastaturom ili gleda snimak.
-    if (!stoji && !plejer.open && !klizac.matches(':hover') && !klizac.querySelector(':focus-visible')) {
+    // Ne smenjuje dok neko bira ili gleda snimak.
+    if (!stoji && !plejer.open && !program.matches(':hover') && !program.querySelector(':focus-visible')) {
       proslo += Math.min(sada - ranije, 100);
       if (proslo >= TRAJE) prikazi(trenutni + 1);
-      dugmad[trenutni].style.setProperty('--napredak', String(proslo / TRAJE));
+      stavke[trenutni].style.setProperty('--napredak', String(proslo / TRAJE));
     }
     ranije = sada;
     requestAnimationFrame(korak);
   };
-  dugmad.forEach((d, i) => d.addEventListener('click', () => prikazi(i)));
+  stavke.forEach((s, i) => {
+    s.addEventListener('pointerenter', () => prikazi(i));
+    s.addEventListener('focus', () => prikazi(i));
+  });
   pauza.addEventListener('click', () => {
     stoji = !stoji;
     oznaciPauzu();
   });
-  izbor.hidden = false;
+  pauza.hidden = false;
   oznaciPauzu();
   requestAnimationFrame(korak);
 }

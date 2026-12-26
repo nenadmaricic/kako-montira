@@ -1,10 +1,10 @@
 ---
-import '@fontsource-variable/sofia-sans';
+import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/sofia-sans-extra-condensed';
 import '@fontsource-variable/sofia-sans-extra-condensed/wght-italic.css';
 import '../styles/sajt.css';
 import { TEKST } from '../lib/jezik.ts';
-import { jezikStranice, put, url } from '../lib/podaci.ts';
+import { instagramIme, jezikStranice, put, url } from '../lib/podaci.ts';
 import { podesavanja } from '../lib/podesavanja.ts';
 
 interface Props { naslov?: string; opis?: string; slika?: string }
@@ -21,8 +21,9 @@ const naDrugom = put(zajednicka ? '/' : bezJezika, drugi);
 const meni = [
   [t.snimci, put('/snimci/', jezik)],
   [t.igraci, put('/igraci/', jezik)],
-  [t.kontakt, put('/kontakt/', jezik)],
 ];
+const kontakt = put('/kontakt/', jezik);
+const instagram = instagramIme();
 const verzija = process.env.VERZIJA;
 ---
 
@@ -45,7 +46,7 @@ const verzija = process.env.VERZIJA;
       </>
     )}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    <meta name="theme-color" content="#080d1f" />
+    <meta name="theme-color" content="#0b0f17" />
   </head>
   <body>
     <a class="preskoci" href="#sadrzaj">{t.preskoci}</a>
@@ -56,6 +57,7 @@ const verzija = process.env.VERZIJA;
           {meni.map(([ime, putanja]) => (
             <a href={putanja} aria-current={ovde === putanja ? 'page' : ovde.startsWith(putanja) ? 'true' : undefined}>{ime}</a>
           ))}
+          <a class="dugme" href={kontakt} aria-current={ovde === kontakt ? 'page' : undefined}>{t.naruci}</a>
           <a class="jezik" href={naDrugom} hreflang={drugi} lang={drugi === 'sr' ? 'sr-Latn' : 'en'} aria-label={t.drugiJezik}>{drugi.toUpperCase()}</a>
         </nav>
       </div>
@@ -64,8 +66,13 @@ const verzija = process.env.VERZIJA;
     <main id="sadrzaj"><slot /></main>
     <footer class="podnozje">
       <div class="okvir">
-        <span>Kako montira</span>
-        <span>{verzija && `${t.verzija} ${verzija}`}</span>
+        <div><span class="logo">Kako montira</span><p>{(jezik === 'en' && podesavanja.opisEn) || podesavanja.opis}</p></div>
+        <ul>{[...meni, [t.kontakt, kontakt]].map(([ime, putanja]) => <li><a href={putanja}>{ime}</a></li>)}</ul>
+        <ul>
+          {instagram && <li><a href={`https://www.instagram.com/${instagram}/`}>Instagram</a></li>}
+          {podesavanja.youtube && <li><a href={podesavanja.youtube}>YouTube</a></li>}
+        </ul>
+        <p class="sitno">{verzija && `${t.verzija} ${verzija}`}</p>
       </div>
     </footer>
 
