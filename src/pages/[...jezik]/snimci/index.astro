@@ -1,7 +1,8 @@
 ---
 import KarticaSnimka from '../../../components/KarticaSnimka.astro';
 import Osnova from '../../../layouts/Osnova.astro';
-import { TEKST } from '../../../lib/jezik.ts';
+import { brojSnimaka, NAZIV_GRUPE, prevedi, TEKST } from '../../../lib/jezik.ts';
+import { SPORTOVI, TIPOVI } from '../../../lib/liste.ts';
 import { jezikStranice, PREFIKSI, sviSnimci } from '../../../lib/podaci.ts';
 
 export const getStaticPaths = () => PREFIKSI.map((jezik) => ({ params: { jezik } }));
@@ -9,12 +10,35 @@ export const getStaticPaths = () => PREFIKSI.map((jezik) => ({ params: { jezik }
 const jezik = jezikStranice(Astro.url);
 const t = TEKST[jezik];
 const snimci = await sviSnimci();
+// U filterima su samo vrednosti koje neki snimak zaista ima.
+const tipovi = TIPOVI.filter((tip) => snimci.some((s) => s.podaci.tip === tip));
+const sportovi = SPORTOVI.filter((sport) => snimci.some((s) => s.igrac.data.sport === sport));
+const dugmad: [string, string][] = [['', t.sve], ['aktuelno', t.aktuelno], ...tipovi.map((tip): [string, string] => [tip, NAZIV_GRUPE[jezik][tip]])];
 ---
 
 <Osnova naslov={t.snimci}>
   <div class="okvir blok">
     <h1>{t.snimci}</h1>
+    <form id="filter-snimaka" class="filter filter-snimaka" hidden>
+      <fieldset>
+        <legend>{t.vrsta}</legend>
+        {dugmad.map(([vrednost, natpis]) => (
+          <label class="cip"><input type="radio" name="tip" value={vrednost} checked={vrednost === ''} /><span>{natpis}</span></label>
+        ))}
+      </fieldset>
+      <label>{t.sport}
+        <select name="sport"><option value="">{t.sviSportovi}</option>{sportovi.map((s) => <option value={s}>{prevedi(s, jezik)}</option>)}</select>
+      </label>
+      <label>{t.redosled}
+        <select name="red"><option value="">{t.najnovije}</option><option value="najstarije">{t.najstarije}</option></select>
+      </label>
+    </form>
+    <p class="sitno" id="broj-snimaka" aria-live="polite">{brojSnimaka(snimci.length, jezik)}</p>
     <ul class="mreza-snimaka">{snimci.map((s) => <KarticaSnimka snimak={s} />)}</ul>
-    {snimci.length === 0 && <p class="prazno">{t.nemaSnimaka}</p>}
+    <div id="nema-snimaka" class="prazno" hidden={snimci.length > 0}>
+      <p>{t.nemaZaIzbor}</p>
+      <button type="button">{t.ponisti}</button>
+    </div>
   </div>
+  <script>import '../../../scripts/snimci.ts';</script>
 </Osnova>
