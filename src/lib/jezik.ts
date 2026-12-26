@@ -8,6 +8,13 @@ const sr = {
   snimci: 'Snimci',
   igraci: 'Igrači',
   kontakt: 'Kontakt',
+  oMeni: 'O meni',
+  viseOMeni: 'Više o meni',
+  nagradjeni: 'Nagrađeni filmovi koje sam montirao',
+  vestONagradi: 'Vest o nagradi',
+  staRadim: 'Šta radim',
+  radioZa: 'Projekti i sadržaj za',
+  naSajtu: 'Na sajtu',
   glavniMeni: 'Glavni meni',
   preskoci: 'Preskoči na sadržaj',
   drugiJezik: 'English',
@@ -77,6 +84,13 @@ const en: typeof sr = {
   snimci: 'Videos',
   igraci: 'Players',
   kontakt: 'Contact',
+  oMeni: 'About',
+  viseOMeni: 'More about me',
+  nagradjeni: 'Award-winning films I edited',
+  vestONagradi: 'Award news (in Serbian)',
+  staRadim: 'What I do',
+  radioZa: 'Projects and content for',
+  naSajtu: 'On this site',
   glavniMeni: 'Main menu',
   preskoci: 'Skip to content',
   drugiJezik: 'Srpski',
@@ -175,10 +189,6 @@ export const NAZIV_GRUPE: Record<Jezik, Record<Tip, string>> = {
   sr: { Highlights: 'Highlights', 'Najbolji trenuci': 'Najbolji trenuci', Mixtape: 'Mixtape', Utakmica: 'Cele utakmice', Sezona: 'Sezone' },
   en: { Highlights: 'Highlights', 'Najbolji trenuci': 'Best moments', Mixtape: 'Mixtapes', Utakmica: 'Full games', Sezona: 'Seasons' },
 };
-
-/** Na primer: "Od 2017. godine: 82 snimka, 60 igrača". Godina je iz najstarijeg snimka na sajtu. */
-export const iskustvo = (odGodine: number, snimaka: number, igraca: number, jezik: Jezik): string =>
-  `${jezik === 'en' ? `Since ${odGodine}` : `Od ${odGodine}. godine`}: ${brojSnimaka(snimaka, jezik)}, ${brojIgraca(igraca, jezik)}`;
 
 export const prevedi = (vrednost: string, jezik: Jezik): string => (jezik === 'en' ? (PREVOD[vrednost] ?? vrednost) : vrednost);
 

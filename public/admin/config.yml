@@ -90,3 +90,49 @@ singletons:
       - { name: instagram, label: Instagram ime (bez @), widget: string, required: false }
       - { name: youtube, label: Link YouTube kanala, widget: string, required: false }
       - { name: probniPodaci, label: Prikaži napomenu o probnim podacima, widget: boolean, required: false }
+
+  - name: omeni
+    label: O meni
+    icon: person
+    file: src/content/omeni.json
+    format: json
+    fields:
+      - { name: ime, label: Ime i prezime, widget: string, required: false }
+      - { name: slika, label: Fotografija, widget: image, required: false, hint: 'Uspravna slika, najbolje 960 x 1200 piksela.' }
+      - { name: iskustvo, label: Naslov, widget: string }
+      - { name: iskustvoEn, label: Naslov na engleskom, widget: string, required: false }
+      - { name: uvod, label: Tekst, widget: text }
+      - { name: uvodEn, label: Tekst na engleskom, widget: text, required: false }
+      - name: filmovi
+        label: Nagrađeni filmovi
+        label_singular: Film
+        widget: list
+        required: false
+        summary: '{{naziv}}'
+        fields:
+          - { name: naziv, label: Naziv, widget: string }
+          - { name: nazivEn, label: Naziv na engleskom, widget: string, required: false }
+          - { name: nagrada, label: Nagrada, widget: string, required: false }
+          - { name: nagradaEn, label: Nagrada na engleskom, widget: string, required: false }
+          - { name: opis, label: Opis, widget: string, required: false }
+          - { name: opisEn, label: Opis na engleskom, widget: string, required: false }
+          - { name: imdb, label: Link na IMDb, widget: string, required: false, pattern: ['^https://', 'Link mora da počinje sa https://'] }
+          - { name: vest, label: Link na vest o nagradi, widget: string, required: false, pattern: ['^https://', 'Link mora da počinje sa https://'] }
+      - name: oblasti
+        label: Šta radim
+        label_singular: Stavka
+        widget: list
+        required: false
+        summary: '{{naziv}}'
+        fields:
+          - { name: naziv, label: Naziv, widget: string }
+          - { name: nazivEn, label: Naziv na engleskom, widget: string, required: false }
+      - name: saradnja
+        label: Projekti i sadržaj za
+        label_singular: Naziv
+        widget: list
+        required: false
+        summary: '{{naziv}}'
+        fields:
+          - { name: naziv, label: Naziv, widget: string }
+          - { name: nazivEn, label: Naziv na engleskom, widget: string, required: false }
