@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: nenadmaricic/kako-montira
+  repo: nenadmaricic/ssporthighlights
   branch: main
   auth_methods: [token]
   commit_messages:
@@ -12,7 +12,7 @@ backend:
 
 app_title: Ssporthighlights
 site_url: https://nenadmaricic.github.io
-display_url: https://nenadmaricic.github.io/kako-montira/
+display_url: https://nenadmaricic.github.io/ssporthighlights/
 media_folder: public/uploads
 public_folder: /uploads
 

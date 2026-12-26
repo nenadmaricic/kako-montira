@@ -22,6 +22,8 @@ jobs:
         with:
           ref: ${{ inputs.verzija || github.ref }}
           fetch-depth: 0
+      - name: Nova adresa za verzije do v0.6.0
+        run: sed -i 's#kako-montira#ssporthighlights#g' astro.config.mjs public/admin/config.yml
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci

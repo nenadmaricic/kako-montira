@@ -12,7 +12,7 @@ export interface Snimak {
   video: Video;
 }
 
-/** Dodaje osnovnu putanju sajta (npr. /kako-montira) na lokalne linkove. */
+/** Dodaje osnovnu putanju sajta (npr. /ssporthighlights) na lokalne linkove. */
 export const url = (putanja: string): string =>
   putanja.startsWith('/') ? import.meta.env.BASE_URL.replace(/\/$/, '') + putanja : putanja;
 
