@@ -1,27 +1,23 @@
 ---
 import { prevedi } from '../lib/jezik.ts';
-import { datum, jezikStranice, naslovSnimka, put, type Snimak } from '../lib/podaci.ts';
+import { datum, jezikStranice, naslovSnimka, vezaSnimka, type Snimak } from '../lib/podaci.ts';
 import Omot from './Omot.astro';
 
 interface Props { snimak: Snimak; prikaziIgraca?: boolean }
 const { snimak, prikaziIgraca = true } = Astro.props;
-const { podaci, igrac, video } = snimak;
+const { podaci, igrac } = snimak;
 const jezik = jezikStranice(Astro.url);
 const naslov = naslovSnimka(snimak, jezik);
+const tip = prevedi(podaci.tip, jezik);
+// "Highlights 2024" već kaže o kom tipu je reč.
+const opis = [!naslov.startsWith(tip) && tip, datum(podaci.datum, jezik)].filter(Boolean).join(', ');
 ---
 
 <li class="snimak">
-  <a
-    href={put(`/snimci/${snimak.id}/`, jezik)}
-    data-snimak={video.vrsta}
-    data-src={video.src}
-    data-naslov={naslov}
-    data-igrac={igrac.data.ime}
-    data-vertikalan={video.vertikalan ? '' : undefined}
-  >
+  <a {...vezaSnimka(snimak, jezik)}>
     <Omot snimak={snimak} />
-    <span class="snimak-naslov">{naslov}</span>
     {prikaziIgraca && <span class="snimak-igrac">{igrac.data.ime}</span>}
-    <span class="sitno">{prevedi(podaci.tip, jezik)}, {datum(podaci.datum, jezik)}</span>
+    <span class="snimak-naslov">{naslov}</span>
+    <span class="sitno">{opis}</span>
   </a>
 </li>

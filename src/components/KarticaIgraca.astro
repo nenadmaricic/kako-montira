@@ -1,25 +1,13 @@
 ---
-import { brojSnimaka, prevedi } from '../lib/jezik.ts';
-import { jezikStranice, put, url, type Igrac, type Snimak } from '../lib/podaci.ts';
+import { jezikStranice, put, type Igrac, type Snimak } from '../lib/podaci.ts';
 import { zaPretragu } from '../lib/tekst.ts';
-import Teren from './Teren.astro';
+import Slicica from './Slicica.astro';
 
 interface Props { igrac: Igrac; snimci: Snimak[] }
 const { igrac, snimci } = Astro.props;
-const { ime, sport, klub, pozicija, broj, slika } = igrac.data;
-const jezik = jezikStranice(Astro.url);
-const opis = [prevedi(sport, jezik), pozicija && prevedi(pozicija, jezik), klub].filter(Boolean).join(', ');
-// Bez slike igrača koristi se sličica najnovijeg snimka.
-const sSnimka = snimci.find((s) => s.video.slika)?.video.slika;
+const { ime, sport, klub, pozicija } = igrac.data;
 ---
 
 <li class="igrac" data-ime={zaPretragu(ime)} data-sport={sport} data-klub={klub ?? ''} data-pozicija={pozicija ?? ''}>
-  <a href={put(`/igraci/${igrac.id}/`, jezik)}>
-    <span class="igrac-slika">
-      {slika || sSnimka ? <img class:list={{ 'sa-snimka': !slika }} src={slika ? url(slika) : sSnimka} alt="" loading="lazy" /> : <Teren sport={sport} pozicija={pozicija} broj={broj} />}
-    </span>
-    <span class="igrac-ime">{ime}</span>
-    <span class="sitno">{opis}</span>
-    <span class="sitno">{brojSnimaka(snimci.length, jezik)}</span>
-  </a>
+  <a href={put(`/igraci/${igrac.id}/`, jezikStranice(Astro.url))}><Slicica igrac={igrac} snimci={snimci} /></a>
 </li>

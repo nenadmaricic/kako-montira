@@ -3,6 +3,7 @@ import { zaPretragu } from '../lib/tekst.ts';
 
 const forma = document.querySelector<HTMLFormElement>('#filter')!;
 const kartice = [...document.querySelectorAll<HTMLElement>('.igrac')];
+const strane = [...document.querySelectorAll<HTMLElement>('.strana')];
 const broj = document.querySelector('#broj-igraca')!;
 const prazno = document.querySelector<HTMLElement>('#nema-igraca')!;
 const POLJA = ['ime', 'sport', 'pozicija', 'klub'] as const;
@@ -19,6 +20,7 @@ function primeni() {
     k.hidden = !(d.ime!.includes(ime) && (!sport || d.sport === sport) && (!pozicija || d.pozicija === pozicija) && (!klub || d.klub === klub));
     if (!k.hidden) vidljivih++;
   }
+  for (const s of strane) s.hidden = !s.querySelector('.igrac:not([hidden])');
   broj.textContent = brojIgraca(vidljivih, document.documentElement.lang === 'en' ? 'en' : 'sr');
   prazno.hidden = vidljivih > 0;
 

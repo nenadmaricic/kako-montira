@@ -1,0 +1,45 @@
+---
+import { prevedi, TEKST } from '../lib/jezik.ts';
+import { deloviImena, jezikStranice, naslovSnimka, vezaSnimka, type Snimak } from '../lib/podaci.ts';
+import Teren from './Teren.astro';
+
+// Veliki klizač na početnoj. Bez JavaScript-a vidi se samo prvi snimak.
+interface Props { snimci: Snimak[] }
+const { snimci } = Astro.props;
+const jezik = jezikStranice(Astro.url);
+const t = TEKST[jezik];
+---
+
+<section class="klizac" aria-label={t.izdvojeno}>
+  {snimci.map((s, i) => {
+    const [ime, prezime] = deloviImena(s.igrac.data.ime);
+    return (
+      <a class:list={['kadar', { aktivan: i === 0 }]} {...vezaSnimka(s, jezik)} inert={i > 0}>
+        {s.video.slika
+          ? <img src={s.video.velika ?? s.video.slika} data-rezerva={s.video.velika && s.video.slika} style={`--kadar: ${s.podaci.kadar ?? 50}%`} alt="" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} />
+          : <Teren sport={s.igrac.data.sport} pozicija={s.igrac.data.pozicija} broj={s.igrac.data.broj} siroki />}
+        <span class="okvir">
+          <span class="kadar-tekst">
+            <span class="oznaka">{prevedi(s.igrac.data.sport, jezik)}</span>
+            <span class="kadar-ime"><span>{ime}</span> {prezime}</span>
+            <span class="kadar-naslov">{naslovSnimka(s, jezik)}</span>
+            <span class="dugme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>{t.pusti}</span>
+          </span>
+        </span>
+      </a>
+    );
+  })}
+  {snimci.length > 1 && (
+    <div class="okvir klizac-izbor" hidden>
+      {snimci.map((s, i) => (
+        <button type="button" data-kadar={i} aria-current={i === 0 ? 'true' : undefined}>
+          <span class="napredak"></span>
+          <span class="izbor-ime">{s.igrac.data.ime}</span>
+        </button>
+      ))}
+      <button type="button" class="pauza" data-pauza={t.pauza} data-nastavi={t.nastavi} aria-label={t.pauza}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M7 5h4v14H7zM13 5h4v14h-4z" /><path class="p2" d="M7 4v16l13-8z" /></svg>
+      </button>
+    </div>
+  )}
+</section>

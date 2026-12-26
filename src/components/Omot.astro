@@ -2,14 +2,14 @@
 import type { Snimak } from '../lib/podaci.ts';
 import Teren from './Teren.astro';
 
-interface Props { snimak: Snimak; odmah?: boolean }
-const { snimak, odmah = false } = Astro.props;
-const { video, igrac } = snimak;
+interface Props { snimak: Snimak }
+const { video, igrac, podaci } = Astro.props.snimak;
 ---
 
-<span class="omot">
+<span class="omot sjaj">
   {video.slika
-    ? <img src={video.slika} alt="" loading={odmah ? 'eager' : 'lazy'} />
+    ? <img src={video.slika} alt="" loading="lazy" />
     : <Teren sport={igrac.data.sport} pozicija={igrac.data.pozicija} broj={igrac.data.broj} siroki />}
   <svg class="pusti" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 12v24l20-12z" /></svg>
+  {podaci.trajanje && <span class="trajanje">{podaci.trajanje}</span>}
 </span>

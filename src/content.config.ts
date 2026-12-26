@@ -33,6 +33,8 @@ const snimci = defineCollection({
     }),
     datum: z.coerce.date(),
     tip: z.enum(TIPOVI),
+    trajanje: opciono(z.string().regex(/^(\d+:)?\d{1,2}:\d{2}$/)),
+    kadar: opciono(z.number().min(0).max(100)),
     izdvojen: z.boolean().default(false),
     vertikalan: z.boolean().default(false),
     slika: opciono(z.string()),

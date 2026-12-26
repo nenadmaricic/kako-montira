@@ -29,6 +29,10 @@ i izaberi "Work with Local Repository". Izmene ostaju lokalno dok ih ne pošalje
 
 Podaci su u `src/content/`. Mejl, Instagram, naslov i napomena o probnim podacima su u adminu pod "Podešavanja sajta".
 
+**Sličice.** Igrač bez slike dobija sličicu najnovijeg snimka; polje "Kadar slike" pomera isečak levo ili desno.
+Sjajnu sličicu dobija igrač sa izdvojenim snimkom ili sa tri i više snimaka. Broj na sličici je redni broj u albumu
+(po sportu, pa po imenu), zato se menja kad se doda novi igrač.
+
 **Jezici.** Srpski je na `/`, engleski na `/en/`. U adminu snimak ima i polje "Naslov na engleskom".
 Tekstovi interfejsa i prevodi sportova i pozicija su u `src/lib/jezik.ts`.
 

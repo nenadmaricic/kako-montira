@@ -1,0 +1,21 @@
+---
+import { url, type Igrac, type Snimak } from '../lib/podaci.ts';
+import Teren from './Teren.astro';
+
+// Redosled: slika igrača, sličica najnovijeg snimka, nacrtan teren.
+interface Props { igrac: Igrac; snimci: Snimak[]; velika?: boolean }
+const { igrac, snimci, velika = false } = Astro.props;
+const { slika, sport, pozicija, broj } = igrac.data;
+const snimak = snimci.find((s) => s.video.slika);
+const kadar = `--kadar: ${snimak?.podaci.kadar ?? 50}%`;
+---
+
+{slika ? (
+  <img src={url(slika)} alt="" loading={velika ? 'eager' : 'lazy'} />
+) : snimak ? (
+  velika && snimak.video.velika
+    ? <img src={snimak.video.velika} data-rezerva={snimak.video.slika} style={kadar} alt="" />
+    : <img class="sa-snimka" src={snimak.video.slika} style={kadar} alt="" loading="lazy" />
+) : (
+  <Teren sport={sport} pozicija={pozicija} broj={broj} />
+)}
