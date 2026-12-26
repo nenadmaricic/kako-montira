@@ -1,0 +1,8 @@
+changelog:
+  categories:
+    - title: Ispravljeni bugovi
+      labels: [bug]
+    - title: Nove mogućnosti
+      labels: [enhancement]
+    - title: Ostalo
+      labels: ['*']

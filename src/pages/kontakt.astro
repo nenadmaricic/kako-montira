@@ -1,0 +1,16 @@
+---
+import Osnova from '../layouts/Osnova.astro';
+import { podesavanja } from '../lib/podesavanja.ts';
+
+const { email, instagram } = podesavanja;
+const ime = instagram?.replace(/^@/, '');
+---
+
+<Osnova naslov="Kontakt">
+  <div class="okvir blok kontakt">
+    <h1>Kontakt</h1>
+    {email && <p>Mejl: <a href={`mailto:${email}`}>{email}</a></p>}
+    {ime && <p>Instagram: <a href={`https://www.instagram.com/${ime}/`}>@{ime}</a></p>}
+    {!email && !ime && <p>Kontakt podaci uskoro stižu.</p>}
+  </div>
+</Osnova>

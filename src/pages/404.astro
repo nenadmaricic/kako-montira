@@ -1,0 +1,11 @@
+---
+import Osnova from '../layouts/Osnova.astro';
+import { url } from '../lib/podaci.ts';
+---
+
+<Osnova naslov="Stranica ne postoji">
+  <div class="okvir blok">
+    <h1>Ova stranica ne postoji</h1>
+    <p>Snimak je možda uklonjen ili je link pogrešan. <a href={url('/igraci/')}>Pogledaj sve igrače</a></p>
+  </div>
+</Osnova>

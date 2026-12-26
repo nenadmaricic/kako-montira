@@ -1,0 +1,38 @@
+---
+import KarticaSnimka from '../../components/KarticaSnimka.astro';
+import Osnova from '../../layouts/Osnova.astro';
+import { datum, sviSnimci, url } from '../../lib/podaci.ts';
+
+export async function getStaticPaths() {
+  const snimci = await sviSnimci();
+  return snimci.map((snimak) => ({
+    params: { id: snimak.id },
+    props: { snimak, ostali: snimci.filter((s) => s !== snimak && s.igrac.id === snimak.igrac.id).slice(0, 6) },
+  }));
+}
+const { snimak, ostali } = Astro.props;
+const { podaci, igrac, video } = snimak;
+---
+
+<Osnova naslov={`${podaci.naslov}, ${igrac.data.ime}`} opis={`${podaci.tip}: ${podaci.naslov}, ${igrac.data.ime}.`} slika={video.slika}>
+  <article class="okvir blok">
+    <div class:list={['plejer-ekran', { vertikalan: video.vertikalan }]}>
+      {video.vrsta === 'iframe'
+        ? <iframe src={video.src} title={podaci.naslov} allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        : <video src={video.src} poster={video.slika} controls playsinline preload="metadata"></video>}
+    </div>
+    <div class="snimak-opis">
+      <div>
+        <h1>{podaci.naslov}</h1>
+        <p><a href={url(`/igraci/${igrac.id}/`)}>{igrac.data.ime}</a>, {podaci.tip.toLowerCase()}, {datum(podaci.datum)}</p>
+      </div>
+      <button type="button" data-kopiraj>Kopiraj link</button>
+    </div>
+  </article>
+  {ostali.length > 0 && (
+    <section class="okvir blok">
+      <h2>Još snimaka: {igrac.data.ime}</h2>
+      <ul class="mreza-snimaka">{ostali.map((s) => <KarticaSnimka snimak={s} prikaziIgraca={false} />)}</ul>
+    </section>
+  )}
+</Osnova>

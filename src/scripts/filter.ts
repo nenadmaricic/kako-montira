@@ -1,0 +1,42 @@
+import { mnozina, zaPretragu } from '../lib/tekst.ts';
+
+const forma = document.querySelector<HTMLFormElement>('#filter')!;
+const kartice = [...document.querySelectorAll<HTMLElement>('.igrac')];
+const broj = document.querySelector('#broj-igraca')!;
+const prazno = document.querySelector<HTMLElement>('#nema-igraca')!;
+const POLJA = ['ime', 'pozicija', 'klub'] as const;
+const polje = (ime: string) => forma.elements.namedItem(ime) as HTMLInputElement | HTMLSelectElement;
+
+function primeni() {
+  const ime = zaPretragu(polje('ime').value);
+  const pozicija = polje('pozicija').value;
+  const klub = polje('klub').value;
+  let vidljivih = 0;
+  for (const k of kartice) {
+    const d = k.dataset;
+    k.hidden = !(d.ime!.includes(ime) && (!pozicija || d.pozicija === pozicija) && (!klub || d.klub === klub));
+    if (!k.hidden) vidljivih++;
+  }
+  broj.textContent = mnozina(vidljivih, 'igrač', 'igrača', 'igrača');
+  prazno.hidden = vidljivih > 0;
+
+  // Filter ostaje u adresi, pa se vraća posle povratka sa profila i može da se podeli.
+  const upit = new URLSearchParams();
+  for (const p of POLJA) if (polje(p).value) upit.set(p, polje(p).value);
+  history.replaceState(null, '', location.pathname + (upit.size ? `?${upit}` : ''));
+}
+
+const pocetno = new URLSearchParams(location.search);
+for (const p of POLJA) {
+  polje(p).value = pocetno.get(p) ?? '';
+  if ((polje(p) as HTMLSelectElement).selectedIndex === -1) polje(p).value = '';
+}
+forma.hidden = false;
+forma.addEventListener('input', primeni);
+forma.addEventListener('submit', (e) => e.preventDefault());
+prazno.querySelector('button')!.addEventListener('click', () => {
+  forma.reset();
+  primeni();
+  polje('ime').focus();
+});
+primeni();

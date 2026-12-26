@@ -1,0 +1,9 @@
+name: Predlog
+description: Nova mogućnost ili izmena
+labels: [enhancement]
+projects: [nenadmaricic/4]
+body:
+  - type: textarea
+    id: opis
+    attributes: { label: Šta treba dodati ili promeniti? }
+    validations: { required: true }

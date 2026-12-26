@@ -1,0 +1,42 @@
+name: Nova verzija
+# Actions > Nova verzija > Run workflow. Pravi oznaku, GitHub Release sa spiskom izmena i ponovo objavljuje sajt.
+on:
+  workflow_dispatch:
+    inputs:
+      vrsta:
+        description: patch = ispravka baga, minor = nova mogućnost, major = velika promena
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+permissions:
+  contents: write
+  actions: write
+concurrency: release
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VRSTA: ${{ inputs.vrsta }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - run: npm run build
+      - name: Napravi verziju
+        run: |
+          poslednja="$(git tag --list 'v*.*.*' --sort=-v:refname | head -1)"
+          IFS=. read -r major minor patch <<< "${poslednja#v}"
+          major="${major:-0}"; minor="${minor:-0}"; patch="${patch:-0}"
+          case "$VRSTA" in
+            major) nova="v$((major + 1)).0.0" ;;
+            minor) nova="v$major.$((minor + 1)).0" ;;
+            patch) nova="v$major.$minor.$((patch + 1))" ;;
+          esac
+          gh release create "$nova" --target "$GITHUB_SHA" --title "$nova" --generate-notes
+          gh workflow run objavi.yml --ref main

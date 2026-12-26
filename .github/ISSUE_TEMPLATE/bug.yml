@@ -1,0 +1,18 @@
+name: Bug
+description: Nešto na sajtu ne radi kako treba
+labels: [bug]
+projects: [nenadmaricic/4]
+body:
+  - type: textarea
+    id: opis
+    attributes: { label: Šta ne radi?, description: Šta se desilo i šta je trebalo da se desi. }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: Link stranice }
+  - type: textarea
+    id: koraci
+    attributes: { label: Kako da se ponovi, placeholder: "1. Otvorim...\n2. Kliknem..." }
+  - type: input
+    id: uredjaj
+    attributes: { label: Uređaj i pregledač, placeholder: iPhone 15, Safari }

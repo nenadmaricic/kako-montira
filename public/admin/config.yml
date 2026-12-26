@@ -1,0 +1,85 @@
+backend:
+  name: github
+  repo: nenadmaricic/kako-montira
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: 'sadržaj: dodato "{{slug}}"'
+    update: 'sadržaj: izmenjeno "{{slug}}"'
+    delete: 'sadržaj: obrisano "{{slug}}"'
+    uploadMedia: 'sadržaj: dodata slika "{{path}}"'
+    deleteMedia: 'sadržaj: obrisana slika "{{path}}"'
+
+app_title: Kako montira
+site_url: https://nenadmaricic.github.io
+display_url: https://nenadmaricic.github.io/kako-montira/
+media_folder: public/uploads
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: igraci
+    label: Igrači
+    label_singular: Igrač
+    icon: groups
+    folder: src/content/igraci
+    extension: json
+    format: json
+    create: true
+    identifier_field: ime
+    slug: '{{ime}}'
+    summary: '{{ime}} ({{klub}})'
+    sortable_fields: [ime, klub]
+    fields:
+      - { name: ime, label: Ime i prezime, widget: string }
+      - { name: pozicija, label: Pozicija, widget: select, options: [Plejmejker, Bek šuter, Krilo, Krilni centar, Centar] }
+      - { name: klub, label: Klub, widget: string, required: false }
+      - { name: broj, label: Broj dresa, widget: number, value_type: int, min: 0, max: 99, required: false }
+      - { name: visina, label: Visina (cm), widget: number, value_type: int, min: 100, max: 250, required: false }
+      - { name: godiste, label: Godište, widget: number, value_type: int, min: 1940, max: 2030, required: false }
+      - { name: slika, label: Slika, widget: image, required: false, hint: 'Uspravna slika, najbolje 800 x 1000 piksela.' }
+
+  - name: snimci
+    label: Snimci
+    label_singular: Snimak
+    icon: movie
+    folder: src/content/snimci
+    extension: json
+    format: json
+    create: true
+    identifier_field: naslov
+    slug: '{{igrac}}-{{naslov}}'
+    summary: '{{naslov}} ({{igrac}})'
+    sortable_fields: { fields: [datum, naslov], default: { field: datum, direction: descending } }
+    fields:
+      - { name: naslov, label: Naslov, widget: string }
+      - { name: igrac, label: Igrač, widget: relation, collection: igraci, value_field: '{{slug}}', display_fields: [ime], search_fields: [ime] }
+      - name: link
+        label: Link snimka
+        widget: string
+        hint: YouTube, Bunny Stream ili direktan .mp4 link.
+        pattern: ['^(https://\S+|/\S+\.(mp4|webm))$', Link mora da počinje sa https://]
+      - { name: datum, label: Datum, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: tip, label: Tip, widget: select, options: [Mixtape, Utakmica, Sezona], default: Mixtape }
+      - { name: izdvojen, label: Izdvojen na početnoj, widget: boolean, default: false, required: false, hint: 'Ako je izdvojeno više snimaka, prikazuje se najnoviji.' }
+      - { name: vertikalan, label: Vertikalan snimak (za telefon), widget: boolean, default: false, required: false }
+      - { name: slika, label: Naslovna slika, widget: image, required: false, hint: 'Nije potrebna za YouTube snimke.' }
+
+singletons:
+  - name: podesavanja
+    label: Podešavanja sajta
+    icon: settings
+    file: src/content/podesavanja.json
+    format: json
+    fields:
+      - { name: naslov, label: Naslov na početnoj, widget: string }
+      - { name: opis, label: Kratak opis, widget: string }
+      - { name: email, label: Mejl za kontakt, widget: string, required: false }
+      - { name: instagram, label: Instagram ime (bez @), widget: string, required: false }
+      - { name: probniPodaci, label: Prikaži napomenu o probnim podacima, widget: boolean, required: false }

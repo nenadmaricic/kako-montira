@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/sofia-sans';
+import '@fontsource-variable/sofia-sans-extra-condensed';
+import '../styles/sajt.css';
+import { url } from '../lib/podaci.ts';
+import { podesavanja } from '../lib/podesavanja.ts';
+
+interface Props { naslov?: string; opis?: string; slika?: string }
+const { naslov, opis = podesavanja.opis, slika } = Astro.props;
+const pun = naslov ? `${naslov} | Kako montira` : 'Kako montira';
+const ovde = Astro.url.pathname;
+const meni = [
+  ['Snimci', '/snimci/'],
+  ['Igrači', '/igraci/'],
+  ['Kontakt', '/kontakt/'],
+];
+const verzija = process.env.VERZIJA;
+---
+
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pun}</title>
+    <meta name="description" content={opis} />
+    <meta property="og:title" content={pun} />
+    <meta property="og:description" content={opis} />
+    <meta property="og:url" content={new URL(ovde, Astro.site)} />
+    {slika && <meta property="og:image" content={new URL(slika, Astro.site)} />}
+    <link rel="canonical" href={new URL(ovde, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta name="theme-color" content="#14231d" />
+  </head>
+  <body>
+    <a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header class="zaglavlje">
+      <div class="okvir">
+        <a class="logo" href={url('/')}>Kako montira</a>
+        <nav aria-label="Glavni meni">
+          {meni.map(([ime, putanja]) => (
+            <a href={url(putanja)} aria-current={ovde === url(putanja) ? 'page' : ovde.startsWith(url(putanja)) ? 'true' : undefined}>{ime}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    {podesavanja.probniPodaci && <p class="napomena">Probna verzija: igrači, klubovi i snimci su izmišljeni.</p>}
+    <main id="sadrzaj"><slot /></main>
+    <footer class="podnozje">
+      <div class="okvir">
+        <span>Kako montira</span>
+        <span>{verzija && `Verzija ${verzija}`}</span>
+      </div>
+    </footer>
+
+    <dialog id="plejer" aria-labelledby="plejer-naslov">
+      <div class="plejer-vrh">
+        <p><strong id="plejer-naslov"></strong> <span id="plejer-igrac"></span></p>
+        <button type="button" data-kopiraj>Kopiraj link</button>
+        <button type="button" data-zatvori>Zatvori</button>
+      </div>
+      <div class="plejer-ekran"></div>
+    </dialog>
+    <script>import '../scripts/plejer.ts';</script>
+  </body>
+</html>

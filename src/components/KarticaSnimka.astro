@@ -1,0 +1,24 @@
+---
+import { datum, url, type Snimak } from '../lib/podaci.ts';
+import Omot from './Omot.astro';
+
+interface Props { snimak: Snimak; prikaziIgraca?: boolean }
+const { snimak, prikaziIgraca = true } = Astro.props;
+const { podaci, igrac, video } = snimak;
+---
+
+<li class="snimak">
+  <a
+    href={url(`/snimci/${snimak.id}/`)}
+    data-snimak={video.vrsta}
+    data-src={video.src}
+    data-naslov={podaci.naslov}
+    data-igrac={igrac.data.ime}
+    data-vertikalan={video.vertikalan ? '' : undefined}
+  >
+    <Omot snimak={snimak} />
+    <span class="snimak-naslov">{podaci.naslov}</span>
+    {prikaziIgraca && <span class="snimak-igrac">{igrac.data.ime}</span>}
+    <span class="sitno">{podaci.tip}, {datum(podaci.datum)}</span>
+  </a>
+</li>

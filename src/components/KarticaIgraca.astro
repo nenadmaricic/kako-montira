@@ -1,0 +1,20 @@
+---
+import { url, type Igrac } from '../lib/podaci.ts';
+import { mnozina, zaPretragu } from '../lib/tekst.ts';
+import Teren from './Teren.astro';
+
+interface Props { igrac: Igrac; brojSnimaka: number }
+const { igrac, brojSnimaka } = Astro.props;
+const { ime, klub, pozicija, broj, slika } = igrac.data;
+---
+
+<li class="igrac" data-ime={zaPretragu(ime)} data-klub={klub ?? ''} data-pozicija={pozicija}>
+  <a href={url(`/igraci/${igrac.id}/`)}>
+    <span class="igrac-slika">
+      {slika ? <img src={url(slika)} alt="" loading="lazy" /> : <Teren pozicija={pozicija} broj={broj} />}
+    </span>
+    <span class="igrac-ime">{ime}</span>
+    <span class="sitno">{[pozicija, klub].filter(Boolean).join(', ')}</span>
+    <span class="sitno">{mnozina(brojSnimaka, 'snimak', 'snimka', 'snimaka')}</span>
+  </a>
+</li>

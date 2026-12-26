@@ -1,0 +1,52 @@
+---
+import KarticaIgraca from '../components/KarticaIgraca.astro';
+import KarticaSnimka from '../components/KarticaSnimka.astro';
+import Omot from '../components/Omot.astro';
+import Osnova from '../layouts/Osnova.astro';
+import { sviIgraci, sviSnimci, url } from '../lib/podaci.ts';
+import { podesavanja } from '../lib/podesavanja.ts';
+
+const [igraci, snimci] = await Promise.all([sviIgraci(), sviSnimci()]);
+const glavni = snimci.find((s) => s.podaci.izdvojen) ?? snimci[0];
+const najnoviji = snimci.filter((s) => s !== glavni).slice(0, 6);
+const naPocetnoj = igraci.slice(0, 12);
+---
+
+<Osnova>
+  <section class="uvod">
+    <div class="okvir">
+      <div class="uvod-tekst">
+        <h1>{podesavanja.naslov}</h1>
+        <p>{podesavanja.opis}</p>
+      </div>
+      {glavni && (
+        <a
+          class="uvod-snimak"
+          href={url(`/snimci/${glavni.id}/`)}
+          data-snimak={glavni.video.vrsta}
+          data-src={glavni.video.src}
+          data-naslov={glavni.podaci.naslov}
+          data-igrac={glavni.igrac.data.ime}
+          data-vertikalan={glavni.video.vertikalan ? '' : undefined}
+        >
+          <Omot snimak={glavni} odmah />
+          <span class="uvod-potpis"><strong>{glavni.podaci.naslov}</strong> {glavni.igrac.data.ime}</span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  {najnoviji.length > 0 && (
+    <section class="okvir blok">
+      <div class="blok-vrh"><h2>Najnoviji snimci</h2><a href={url('/snimci/')}>Svi snimci</a></div>
+      <ul class="mreza-snimaka">{najnoviji.map((s) => <KarticaSnimka snimak={s} />)}</ul>
+    </section>
+  )}
+
+  <section class="okvir blok">
+    <div class="blok-vrh"><h2>Igrači</h2><a href={url('/igraci/')}>Svi igrači</a></div>
+    <ul class="mreza-igraca">
+      {naPocetnoj.map((i) => <KarticaIgraca igrac={i} brojSnimaka={snimci.filter((s) => s.igrac.id === i.id).length} />)}
+    </ul>
+  </section>
+</Osnova>

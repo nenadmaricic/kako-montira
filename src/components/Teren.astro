@@ -1,0 +1,35 @@
+---
+import type { Pozicija } from '../lib/liste.ts';
+
+// Polovina terena odozgo, 15 x 14 m (1 jedinica = 10 cm). Broj stoji na mestu sa kog igrač kreće akciju.
+// `siroki` je isečak 16:9 za omot snimka: manji krug i pomerena mesta, da broj ne bude odsečen.
+interface Props { pozicija?: Pozicija; broj?: number; siroki?: boolean }
+const { pozicija, broj, siroki = false } = Astro.props;
+const MESTA: Record<Pozicija, [number, number]> = {
+  Plejmejker: [75, 100],
+  'Bek šuter': [122, 77],
+  Krilo: [27, 77],
+  'Krilni centar': [106, 52],
+  Centar: [46, 38],
+};
+const MESTA_SIROKO: Partial<typeof MESTA> = { Plejmejker: [75, 93], 'Bek šuter': [122, 70], Krilo: [27, 70] };
+const mesto = pozicija && ((siroki && MESTA_SIROKO[pozicija]) || MESTA[pozicija]);
+---
+
+<svg class="teren" viewBox={siroki ? '0 24 150 84.4' : '0 0 150 140'} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <rect class="reket" x="50.5" y="0" width="49" height="58" />
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <rect x="50.5" y="0" width="49" height="58" />
+    <path d="M57 58a18 18 0 0 0 36 0" />
+    <path d="M9 0v29.9a67.5 67.5 0 0 0 132 0V0" />
+    <path d="M66 12h18M62.5 15.8a12.5 12.5 0 0 0 25 0" />
+    <circle cx="75" cy="15.8" r="2.6" />
+    <path d="M57 140a18 18 0 0 1 36 0" />
+  </g>
+  {mesto && (
+    <g class="mesto">
+      <circle cx={mesto[0]} cy={mesto[1]} r={siroki ? 13 : 17} />
+      {broj !== undefined && <text x={mesto[0]} y={mesto[1]} dy="0.34em" text-anchor="middle" font-size={siroki ? 18 : 24}>{broj}</text>}
+    </g>
+  )}
+</svg>
