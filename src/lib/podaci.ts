@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Jezik } from './jezik.ts';
 import { procitajVideo, type Video } from './video.ts';
 
 export type Igrac = CollectionEntry<'igraci'>;
@@ -12,6 +13,17 @@ export interface Snimak {
 /** Dodaje osnovnu putanju sajta (npr. /kako-montira) na lokalne linkove. */
 export const url = (putanja: string): string =>
   putanja.startsWith('/') ? import.meta.env.BASE_URL.replace(/\/$/, '') + putanja : putanja;
+
+/** Putanja stranice na datom jeziku: srpski je na /, engleski na /en/. */
+export const put = (putanja: string, jezik: Jezik): string => url((jezik === 'en' ? '/en' : '') + putanja);
+
+const pocetakEn = url('/en/');
+export const jezikStranice = (adresa: URL): Jezik => (adresa.pathname.startsWith(pocetakEn) ? 'en' : 'sr');
+
+/** Za getStaticPaths: srpska verzija nema prefiks. */
+export const PREFIKSI = [undefined, 'en'] as const;
+
+export const naslovSnimka = (s: Snimak, jezik: Jezik): string => (jezik === 'en' && s.podaci.naslovEn) || s.podaci.naslov;
 
 export async function sviIgraci(): Promise<Igrac[]> {
   const igraci = await getCollection('igraci');
@@ -45,5 +57,6 @@ export async function sviSnimci(): Promise<Snimak[]> {
   return rezultat.sort((a, b) => +b.podaci.datum - +a.podaci.datum || a.id.localeCompare(b.id));
 }
 
-const format = new Intl.DateTimeFormat('sr-Latn-RS', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-export const datum = (d: Date): string => format.format(d);
+const oblik = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' } as const;
+const format = { sr: new Intl.DateTimeFormat('sr-Latn-RS', oblik), en: new Intl.DateTimeFormat('en-GB', oblik) };
+export const datum = (d: Date, jezik: Jezik): string => format[jezik].format(d);

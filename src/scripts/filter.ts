@@ -1,4 +1,5 @@
-import { mnozina, zaPretragu } from '../lib/tekst.ts';
+import { brojIgraca } from '../lib/jezik.ts';
+import { zaPretragu } from '../lib/tekst.ts';
 
 const forma = document.querySelector<HTMLFormElement>('#filter')!;
 const kartice = [...document.querySelectorAll<HTMLElement>('.igrac')];
@@ -18,7 +19,7 @@ function primeni() {
     k.hidden = !(d.ime!.includes(ime) && (!sport || d.sport === sport) && (!pozicija || d.pozicija === pozicija) && (!klub || d.klub === klub));
     if (!k.hidden) vidljivih++;
   }
-  broj.textContent = mnozina(vidljivih, 'igrač', 'igrača', 'igrača');
+  broj.textContent = brojIgraca(vidljivih, document.documentElement.lang === 'en' ? 'en' : 'sr');
   prazno.hidden = vidljivih > 0;
 
   // Filter ostaje u adresi, pa se vraća posle povratka sa profila i može da se podeli.

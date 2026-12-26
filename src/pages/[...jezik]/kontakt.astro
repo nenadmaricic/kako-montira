@@ -1,0 +1,22 @@
+---
+import Osnova from '../../layouts/Osnova.astro';
+import { TEKST } from '../../lib/jezik.ts';
+import { jezikStranice, PREFIKSI } from '../../lib/podaci.ts';
+import { podesavanja } from '../../lib/podesavanja.ts';
+
+export const getStaticPaths = () => PREFIKSI.map((jezik) => ({ params: { jezik } }));
+
+const jezik = jezikStranice(Astro.url);
+const t = TEKST[jezik];
+const { email, instagram } = podesavanja;
+const ime = instagram?.replace(/^@/, '');
+---
+
+<Osnova naslov={t.kontakt}>
+  <div class="okvir blok kontakt">
+    <h1>{t.kontakt}</h1>
+    {email && <p>{t.mejl}: <a href={`mailto:${email}`}>{email}</a></p>}
+    {ime && <p>Instagram: <a href={`https://www.instagram.com/${ime}/`}>@{ime}</a></p>}
+    {!email && !ime && <p>{t.kontaktUskoro}</p>}
+  </div>
+</Osnova>

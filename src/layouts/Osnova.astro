@@ -2,23 +2,31 @@
 import '@fontsource-variable/sofia-sans';
 import '@fontsource-variable/sofia-sans-extra-condensed';
 import '../styles/sajt.css';
-import { url } from '../lib/podaci.ts';
+import { TEKST } from '../lib/jezik.ts';
+import { jezikStranice, put, url } from '../lib/podaci.ts';
 import { podesavanja } from '../lib/podesavanja.ts';
 
 interface Props { naslov?: string; opis?: string; slika?: string }
-const { naslov, opis = podesavanja.opis, slika } = Astro.props;
+const jezik = jezikStranice(Astro.url);
+const t = TEKST[jezik];
+const { naslov, opis = (jezik === 'en' && podesavanja.opisEn) || podesavanja.opis, slika } = Astro.props;
 const pun = naslov ? `${naslov} | Kako montira` : 'Kako montira';
 const ovde = Astro.url.pathname;
+// Ista stranica na drugom jeziku. Stranica 404 postoji samo jednom, pa vodi na početnu.
+const drugi = jezik === 'en' ? 'sr' : 'en';
+const bezJezika = ovde.slice(put('/', jezik).length - 1) || '/';
+const zajednicka = Astro.routePattern === '/404';
+const naDrugom = put(zajednicka ? '/' : bezJezika, drugi);
 const meni = [
-  ['Snimci', '/snimci/'],
-  ['Igrači', '/igraci/'],
-  ['Kontakt', '/kontakt/'],
+  [t.snimci, put('/snimci/', jezik)],
+  [t.igraci, put('/igraci/', jezik)],
+  [t.kontakt, put('/kontakt/', jezik)],
 ];
 const verzija = process.env.VERZIJA;
 ---
 
 <!doctype html>
-<html lang="sr-Latn">
+<html lang={jezik === 'en' ? 'en' : 'sr-Latn'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,36 +36,43 @@ const verzija = process.env.VERZIJA;
     <meta property="og:description" content={opis} />
     <meta property="og:url" content={new URL(ovde, Astro.site)} />
     {slika && <meta property="og:image" content={new URL(slika, Astro.site)} />}
-    <link rel="canonical" href={new URL(ovde, Astro.site)} />
+    {!zajednicka && (
+      <>
+        <link rel="canonical" href={new URL(ovde, Astro.site)} />
+        <link rel="alternate" hreflang="sr" href={new URL(jezik === 'sr' ? ovde : naDrugom, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(jezik === 'en' ? ovde : naDrugom, Astro.site)} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <meta name="theme-color" content="#14231d" />
   </head>
   <body>
-    <a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+    <a class="preskoci" href="#sadrzaj">{t.preskoci}</a>
     <header class="zaglavlje">
       <div class="okvir">
-        <a class="logo" href={url('/')}>Kako montira</a>
-        <nav aria-label="Glavni meni">
+        <a class="logo" href={put('/', jezik)}>Kako montira</a>
+        <nav aria-label={t.glavniMeni}>
           {meni.map(([ime, putanja]) => (
-            <a href={url(putanja)} aria-current={ovde === url(putanja) ? 'page' : ovde.startsWith(url(putanja)) ? 'true' : undefined}>{ime}</a>
+            <a href={putanja} aria-current={ovde === putanja ? 'page' : ovde.startsWith(putanja) ? 'true' : undefined}>{ime}</a>
           ))}
+          <a class="jezik" href={naDrugom} hreflang={drugi} lang={drugi === 'sr' ? 'sr-Latn' : 'en'} aria-label={t.drugiJezik}>{drugi.toUpperCase()}</a>
         </nav>
       </div>
     </header>
-    {podesavanja.probniPodaci && <p class="napomena">Probna verzija: igrači, klubovi i snimci su izmišljeni.</p>}
+    {podesavanja.probniPodaci && <p class="napomena">{t.probno}</p>}
     <main id="sadrzaj"><slot /></main>
     <footer class="podnozje">
       <div class="okvir">
         <span>Kako montira</span>
-        <span>{verzija && `Verzija ${verzija}`}</span>
+        <span>{verzija && `${t.verzija} ${verzija}`}</span>
       </div>
     </footer>
 
     <dialog id="plejer" aria-labelledby="plejer-naslov">
       <div class="plejer-vrh">
         <p><strong id="plejer-naslov"></strong> <span id="plejer-igrac"></span></p>
-        <button type="button" data-kopiraj>Kopiraj link</button>
-        <button type="button" data-zatvori>Zatvori</button>
+        <button type="button" data-kopiraj data-uspeh={t.kopirano} data-greska={t.kopirajRucno}>{t.kopiraj}</button>
+        <button type="button" data-zatvori>{t.zatvori}</button>
       </div>
       <div class="plejer-ekran"></div>
     </dialog>

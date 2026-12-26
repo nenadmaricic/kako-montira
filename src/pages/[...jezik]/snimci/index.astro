@@ -1,0 +1,20 @@
+---
+import KarticaSnimka from '../../../components/KarticaSnimka.astro';
+import Osnova from '../../../layouts/Osnova.astro';
+import { TEKST } from '../../../lib/jezik.ts';
+import { jezikStranice, PREFIKSI, sviSnimci } from '../../../lib/podaci.ts';
+
+export const getStaticPaths = () => PREFIKSI.map((jezik) => ({ params: { jezik } }));
+
+const jezik = jezikStranice(Astro.url);
+const t = TEKST[jezik];
+const snimci = await sviSnimci();
+---
+
+<Osnova naslov={t.snimci}>
+  <div class="okvir blok">
+    <h1>{t.snimci}</h1>
+    <ul class="mreza-snimaka">{snimci.map((s) => <KarticaSnimka snimak={s} />)}</ul>
+    {snimci.length === 0 && <p class="prazno">{t.nemaSnimaka}</p>}
+  </div>
+</Osnova>

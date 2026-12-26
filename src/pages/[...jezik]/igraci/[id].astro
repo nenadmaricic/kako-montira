@@ -1,30 +1,33 @@
 ---
-import KarticaSnimka from '../../components/KarticaSnimka.astro';
-import Teren from '../../components/Teren.astro';
-import Osnova from '../../layouts/Osnova.astro';
-import { sviIgraci, sviSnimci, url } from '../../lib/podaci.ts';
+import KarticaSnimka from '../../../components/KarticaSnimka.astro';
+import Teren from '../../../components/Teren.astro';
+import Osnova from '../../../layouts/Osnova.astro';
+import { prevedi, TEKST } from '../../../lib/jezik.ts';
+import { jezikStranice, PREFIKSI, sviIgraci, sviSnimci, url } from '../../../lib/podaci.ts';
 
 export async function getStaticPaths() {
   const [igraci, snimci] = await Promise.all([sviIgraci(), sviSnimci()]);
-  return igraci.map((igrac) => ({
-    params: { id: igrac.id },
+  return PREFIKSI.flatMap((jezik) => igraci.map((igrac) => ({
+    params: { jezik, id: igrac.id },
     props: { igrac, snimci: snimci.filter((s) => s.igrac.id === igrac.id) },
-  }));
+  })));
 }
+const jezik = jezikStranice(Astro.url);
+const t = TEKST[jezik];
 const { igrac, snimci } = Astro.props;
 const { ime, sport, broj, klub, pozicija, visina, godiste, slika } = igrac.data;
 const sSnimka = snimci.find((s) => s.video.slika)?.video.slika;
 const podaci: [string, string | number | undefined][] = [
-  ['Sport', sport],
-  ['Pozicija', pozicija],
-  ['Klub', klub],
-  ['Visina', visina && `${visina} cm`],
-  ['Godište', godiste],
-  ['Broj', broj],
+  [t.sport, prevedi(sport, jezik)],
+  [t.pozicija, pozicija && prevedi(pozicija, jezik)],
+  [t.klub, klub],
+  [t.visina, visina && `${visina} cm`],
+  [t.godiste, godiste],
+  [t.broj, broj],
 ];
 ---
 
-<Osnova naslov={ime} opis={`${ime}: svi snimci na jednom mestu.`} slika={slika ? url(slika) : sSnimka}>
+<Osnova naslov={ime} opis={`${ime}: ${t.opisIgraca}`} slika={slika ? url(slika) : sSnimka}>
   <section class="profil">
     <div class="okvir">
       <div class="igrac-slika">{slika || sSnimka ? <img class:list={{ 'sa-snimka': !slika }} src={slika ? url(slika) : sSnimka} alt={slika ? ime : ''} /> : <Teren sport={sport} pozicija={pozicija} broj={broj} />}</div>
@@ -35,9 +38,9 @@ const podaci: [string, string | number | undefined][] = [
     </div>
   </section>
   <section class="okvir blok">
-    <h2>Snimci</h2>
+    <h2>{t.snimci}</h2>
     {snimci.length > 0
       ? <ul class="mreza-snimaka">{snimci.map((s) => <KarticaSnimka snimak={s} prikaziIgraca={false} />)}</ul>
-      : <p class="prazno">Još nema snimaka za ovog igrača.</p>}
+      : <p class="prazno">{t.nemaSnimaka}</p>}
   </section>
 </Osnova>

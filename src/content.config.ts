@@ -26,6 +26,7 @@ const snimci = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/snimci' }),
   schema: z.object({
     naslov: z.string().min(1),
+    naslovEn: opciono(z.string()),
     igrac: z.string().min(1),
     link: z.string().refine((v) => procitajVideo(v) !== null, {
       message: 'Link nije podržan. Nalepi YouTube, Bunny Stream ili .mp4 link.',

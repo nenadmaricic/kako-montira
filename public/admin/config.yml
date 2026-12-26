@@ -60,6 +60,7 @@ collections:
     sortable_fields: { fields: [datum, naslov], default: { field: datum, direction: descending } }
     fields:
       - { name: naslov, label: Naslov, widget: string }
+      - { name: naslovEn, label: Naslov na engleskom, widget: string, required: false, hint: 'Ako je prazno, i na engleskom stoji srpski naslov.' }
       - { name: igrac, label: Igrač, widget: relation, collection: igraci, value_field: '{{slug}}', display_fields: [ime], search_fields: [ime] }
       - name: link
         label: Link snimka
@@ -81,6 +82,8 @@ singletons:
     fields:
       - { name: naslov, label: Naslov na početnoj, widget: string }
       - { name: opis, label: Kratak opis, widget: string }
+      - { name: naslovEn, label: Naslov na engleskom, widget: string, required: false }
+      - { name: opisEn, label: Kratak opis na engleskom, widget: string, required: false }
       - { name: email, label: Mejl za kontakt, widget: string, required: false }
       - { name: instagram, label: Instagram ime (bez @), widget: string, required: false }
       - { name: probniPodaci, label: Prikaži napomenu o probnim podacima, widget: boolean, required: false }

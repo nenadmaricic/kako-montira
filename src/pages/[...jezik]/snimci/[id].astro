@@ -1,0 +1,43 @@
+---
+import KarticaSnimka from '../../../components/KarticaSnimka.astro';
+import Osnova from '../../../layouts/Osnova.astro';
+import { prevedi, TEKST } from '../../../lib/jezik.ts';
+import { datum, jezikStranice, naslovSnimka, PREFIKSI, put, sviSnimci } from '../../../lib/podaci.ts';
+
+export async function getStaticPaths() {
+  const snimci = await sviSnimci();
+  return PREFIKSI.flatMap((jezik) => snimci.map((snimak) => ({
+    params: { jezik, id: snimak.id },
+    props: { snimak, ostali: snimci.filter((s) => s !== snimak && s.igrac.id === snimak.igrac.id).slice(0, 6) },
+  })));
+}
+const jezik = jezikStranice(Astro.url);
+const t = TEKST[jezik];
+const { snimak, ostali } = Astro.props;
+const { podaci, igrac, video } = snimak;
+const naslov = naslovSnimka(snimak, jezik);
+const tip = prevedi(podaci.tip, jezik);
+---
+
+<Osnova naslov={`${naslov}, ${igrac.data.ime}`} opis={`${tip}: ${naslov}, ${igrac.data.ime}.`} slika={video.slika}>
+  <article class="okvir blok">
+    <div class:list={['plejer-ekran', { vertikalan: video.vertikalan }]}>
+      {video.vrsta === 'iframe'
+        ? <iframe src={video.src} title={naslov} allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        : <video src={video.src} poster={video.slika} controls playsinline preload="metadata"></video>}
+    </div>
+    <div class="snimak-opis">
+      <div>
+        <h1>{naslov}</h1>
+        <p><a href={put(`/igraci/${igrac.id}/`, jezik)}>{igrac.data.ime}</a>, {tip.toLowerCase()}, {datum(podaci.datum, jezik)}</p>
+      </div>
+      <button type="button" data-kopiraj data-uspeh={t.kopirano} data-greska={t.kopirajRucno}>{t.kopiraj}</button>
+    </div>
+  </article>
+  {ostali.length > 0 && (
+    <section class="okvir blok">
+      <h2>{t.josSnimaka}: {igrac.data.ime}</h2>
+      <ul class="mreza-snimaka">{ostali.map((s) => <KarticaSnimka snimak={s} prikaziIgraca={false} />)}</ul>
+    </section>
+  )}
+</Osnova>

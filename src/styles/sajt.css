@@ -43,6 +43,9 @@ button:hover { background: var(--asfalt); color: #fff; border-color: var(--asfal
 .zaglavlje nav { display: flex; gap: 1.25rem; }
 .zaglavlje nav a { border-block: 3px solid transparent; }
 .zaglavlje nav a:hover, .zaglavlje nav a[aria-current] { border-bottom-color: #fff; }
+.zaglavlje nav a.jezik { border: 1px solid #fff; border-radius: 4px; min-height: 32px; padding: 0 0.5rem; margin-block: 6px; }
+.zaglavlje nav a.jezik:hover { background: #fff; color: var(--asfalt); }
+@media (max-width: 26rem) { .zaglavlje nav { gap: 0.625rem; font-size: 1rem; } .zaglavlje .okvir { column-gap: 0.5rem; } .logo { font-size: 1.375rem; } }
 .napomena { background: #f3d9a4; padding: 0.4rem 1rem; text-align: center; font-size: 0.9375rem; }
 .podnozje { background: var(--asfalt); color: #c9d3ce; font-size: 0.9375rem; }
 .podnozje .okvir { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }

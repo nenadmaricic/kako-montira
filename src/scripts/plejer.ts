@@ -61,12 +61,17 @@ addEventListener('popstate', () => {
 
 document.addEventListener('click', async (e) => {
   const dugme = (e.target as Element).closest<HTMLButtonElement>('[data-kopiraj]');
-  if (!dugme) return;
+  if (!dugme || dugme.dataset.tekst) return;
+  const { uspeh = '', greska = '' } = dugme.dataset;
+  dugme.dataset.tekst = dugme.textContent;
   try {
     await navigator.clipboard.writeText(location.origin + location.pathname);
-    dugme.textContent = 'Link je kopiran';
+    dugme.textContent = uspeh;
   } catch {
-    dugme.textContent = 'Kopiraj iz adrese';
+    dugme.textContent = greska;
   }
-  setTimeout(() => (dugme.textContent = 'Kopiraj link'), 2000);
+  setTimeout(() => {
+    dugme.textContent = dugme.dataset.tekst!;
+    delete dugme.dataset.tekst;
+  }, 2000);
 });

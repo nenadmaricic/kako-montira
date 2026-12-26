@@ -29,6 +29,9 @@ i izaberi "Work with Local Repository". Izmene ostaju lokalno dok ih ne pošalje
 
 Podaci su u `src/content/`. Mejl, Instagram, naslov i napomena o probnim podacima su u adminu pod "Podešavanja sajta".
 
+**Jezici.** Srpski je na `/`, engleski na `/en/`. U adminu snimak ima i polje "Naslov na engleskom".
+Tekstovi interfejsa i prevodi sportova i pozicija su u `src/lib/jezik.ts`.
+
 ## Bugovi i verzije
 
 - **Bug:** [Issues → New issue](https://github.com/nenadmaricic/kako-montira/issues/new/choose). Ide i na projektnu tablu.

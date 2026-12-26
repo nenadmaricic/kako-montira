@@ -1,0 +1,60 @@
+---
+import KarticaIgraca from '../../components/KarticaIgraca.astro';
+import KarticaSnimka from '../../components/KarticaSnimka.astro';
+import Omot from '../../components/Omot.astro';
+import Osnova from '../../layouts/Osnova.astro';
+import { TEKST } from '../../lib/jezik.ts';
+import { jezikStranice, naslovSnimka, PREFIKSI, put, sviIgraci, sviSnimci } from '../../lib/podaci.ts';
+import { podesavanja } from '../../lib/podesavanja.ts';
+
+export const getStaticPaths = () => PREFIKSI.map((jezik) => ({ params: { jezik } }));
+
+const jezik = jezikStranice(Astro.url);
+const t = TEKST[jezik];
+const naslov = (jezik === 'en' && podesavanja.naslovEn) || podesavanja.naslov;
+const opis = (jezik === 'en' && podesavanja.opisEn) || podesavanja.opis;
+const [igraci, snimci] = await Promise.all([sviIgraci(), sviSnimci()]);
+const glavni = snimci.find((s) => s.podaci.izdvojen) ?? snimci[0];
+const najnoviji = snimci.filter((s) => s !== glavni).slice(0, 6);
+// Prvo igrači sa najnovijim snimcima, zatim oni bez snimaka.
+const naPocetnoj = [...new Set([...snimci.map((s) => s.igrac), ...igraci])].slice(0, 12);
+---
+
+<Osnova>
+  <section class="uvod">
+    <div class="okvir">
+      <div class="uvod-tekst">
+        <h1>{naslov}</h1>
+        <p>{opis}</p>
+      </div>
+      {glavni && (
+        <a
+          class="uvod-snimak"
+          href={put(`/snimci/${glavni.id}/`, jezik)}
+          data-snimak={glavni.video.vrsta}
+          data-src={glavni.video.src}
+          data-naslov={naslovSnimka(glavni, jezik)}
+          data-igrac={glavni.igrac.data.ime}
+          data-vertikalan={glavni.video.vertikalan ? '' : undefined}
+        >
+          <Omot snimak={glavni} odmah />
+          <span class="uvod-potpis"><strong>{naslovSnimka(glavni, jezik)}</strong> {glavni.igrac.data.ime}</span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  {najnoviji.length > 0 && (
+    <section class="okvir blok">
+      <div class="blok-vrh"><h2>{t.najnoviji}</h2><a href={put('/snimci/', jezik)}>{t.sviSnimci}</a></div>
+      <ul class="mreza-snimaka">{najnoviji.map((s) => <KarticaSnimka snimak={s} />)}</ul>
+    </section>
+  )}
+
+  <section class="okvir blok">
+    <div class="blok-vrh"><h2>{t.igraci}</h2><a href={put('/igraci/', jezik)}>{t.sviIgraci}</a></div>
+    <ul class="mreza-igraca">
+      {naPocetnoj.map((i) => <KarticaIgraca igrac={i} snimci={snimci.filter((s) => s.igrac.id === i.id)} />)}
+    </ul>
+  </section>
+</Osnova>

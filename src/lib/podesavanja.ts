@@ -4,6 +4,8 @@ import podaci from '../content/podesavanja.json';
 export const podesavanja: {
   naslov?: string;
   opis?: string;
+  naslovEn?: string;
+  opisEn?: string;
   email?: string;
   instagram?: string;
   probniPodaci?: boolean;

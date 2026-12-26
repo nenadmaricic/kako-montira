@@ -1,11 +1,15 @@
 ---
 import Osnova from '../layouts/Osnova.astro';
-import { url } from '../lib/podaci.ts';
+import { put } from '../lib/podaci.ts';
 ---
 
 <Osnova naslov="Stranica ne postoji">
   <div class="okvir blok">
     <h1>Ova stranica ne postoji</h1>
-    <p>Snimak je možda uklonjen ili je link pogrešan. <a href={url('/igraci/')}>Pogledaj sve igrače</a></p>
+    <p>Snimak je možda uklonjen ili je link pogrešan. <a href={put('/igraci/', 'sr')}>Pogledaj sve igrače</a></p>
+    <div lang="en" class="prazno">
+      <h2>This page does not exist</h2>
+      <p>The video may have been removed or the link is wrong. <a href={put('/igraci/', 'en')}>See all players</a></p>
+    </div>
   </div>
 </Osnova>
