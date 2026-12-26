@@ -7,6 +7,7 @@ export const podesavanja: {
   naslovEn?: string;
   opisEn?: string;
   email?: string;
+  telefon?: string;
   instagram?: string;
   youtube?: string;
   probniPodaci?: boolean;

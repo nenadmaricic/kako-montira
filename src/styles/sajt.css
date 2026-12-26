@@ -82,6 +82,7 @@ button:hover { background: var(--tekst); color: var(--tlo); border-color: var(--
 .podnozje div p { color: var(--siva); max-width: 38ch; margin-top: 0.5rem; }
 .podnozje li a { display: inline-block; padding-block: 0.3rem; text-decoration: none; }
 .podnozje li a:hover { text-decoration: underline; }
+@media (max-width: 34rem) { .podnozje .okvir { grid-template-columns: 1fr auto; gap: 2rem 1rem; } }
 
 /* Slike */
 .teren { width: 100%; height: 100%; background: var(--plava); color: rgb(255 255 255 / 0.75); }
@@ -174,6 +175,9 @@ a:hover .sjaj::after, a:focus-visible .sjaj::after { transform: translateX(100%)
 .poziv p { font-size: 1.125rem; margin-top: 0.5rem; }
 .kontakt { display: grid; gap: 2.5rem 4rem; align-items: start; }
 .kontakt > div:first-child { display: grid; gap: 1.25rem; font-size: 1.125rem; }
+.kontakt dl { flex-direction: column; margin: 0; }
+.kontakt dd { font-size: 1.25rem; }
+.kontakt dd a { display: inline-block; padding-block: 0.5rem; overflow-wrap: anywhere; }
 .posalji { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 6px; }
 .posalji h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
 .posalji li { padding-block: 0.75rem; border-top: 1px solid var(--ivica); }

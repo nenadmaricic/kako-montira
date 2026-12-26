@@ -27,7 +27,7 @@ i izaberi "Work with Local Repository". Izmene ostaju lokalno dok ih ne pošalje
 
 **Snimak.** Otpremi video na YouTube ili Bunny Stream, pa u adminu nalepi link. Posle čuvanja sajt se osvežava za par minuta.
 
-Podaci su u `src/content/`. Mejl, Instagram, naslov i napomena o probnim podacima su u adminu pod "Podešavanja sajta".
+Podaci su u `src/content/`. Mejl, telefon, Instagram, naslov i napomena o probnim podacima su u adminu pod "Podešavanja sajta".
 Tekst, fotografija, nagrade i saradnje sa stranice "O meni" su u adminu pod "O meni".
 
 **Sličice.** Igrač bez slike dobija sličicu najnovijeg snimka; polje "Kadar slike" pomera isečak levo ili desno.
