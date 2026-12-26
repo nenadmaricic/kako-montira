@@ -87,6 +87,7 @@ singletons:
       - { name: naslovEn, label: Naslov na engleskom, widget: string, required: false }
       - { name: opisEn, label: Kratak opis na engleskom, widget: string, required: false }
       - { name: email, label: Mejl za kontakt, widget: string, required: false }
+      - { name: telefon, label: Telefon za kontakt, widget: string, required: false }
       - { name: instagram, label: Instagram ime (bez @), widget: string, required: false }
       - { name: youtube, label: Link YouTube kanala, widget: string, required: false }
       - { name: probniPodaci, label: Prikaži napomenu o probnim podacima, widget: boolean, required: false }

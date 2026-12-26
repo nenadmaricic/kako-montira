@@ -8,7 +8,7 @@ export const getStaticPaths = () => PREFIKSI.map((jezik) => ({ params: { jezik }
 
 const jezik = jezikStranice(Astro.url);
 const t = TEKST[jezik];
-const { email, youtube } = podesavanja;
+const { email, telefon, youtube } = podesavanja;
 const instagram = instagramIme();
 ---
 
@@ -19,10 +19,15 @@ const instagram = instagramIme();
       <p>{t.kontaktOpis}</p>
       <div class="dugmad">
         {instagram && <a class="dugme" href={`https://www.instagram.com/${instagram}/`}>{t.pisiInstagram}</a>}
-        {email && <a class:list={['dugme', { obrub: instagram }]} href={`mailto:${email}`}>{email}</a>}
         {youtube && <a class="dugme obrub" href={youtube}>YouTube</a>}
       </div>
-      {!email && !instagram && <p>{t.kontaktUskoro}</p>}
+      {(telefon || email) && (
+        <dl>
+          {telefon && <div><dt>{t.telefon}</dt><dd><a href={`tel:${telefon.replace(/[^+\d]/g, '')}`}>{telefon}</a></dd></div>}
+          {email && <div><dt>{t.mejl}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
+        </dl>
+      )}
+      {!email && !telefon && !instagram && <p>{t.kontaktUskoro}</p>}
     </div>
     <div class="svetlo posalji">
       <h2>{t.posalji}</h2>

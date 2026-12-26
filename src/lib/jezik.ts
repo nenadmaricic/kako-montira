@@ -44,7 +44,7 @@ const sr = {
   },
   pozivNaslov: 'Imaš snimke sa utakmica?',
   pozivTekst: 'Pošalji ih, a montažu prepusti iskusnom montažeru.',
-  kontaktOpis: 'Piši na Instagram i reci kakav video ti treba.',
+  kontaktOpis: 'Javi se i reci kakav video ti treba.',
   pisiInstagram: 'Piši na Instagram',
   posalji: 'Šta da pošalješ',
   posaljiLista: ['Link do snimaka sa utakmica', 'Ime igrača, sport i broj dresa', 'Za koga je video: klub, agent, koledž ili mreže', 'Do kada ti treba', 'Ako je igrač maloletan, neka piše roditelj ili klub'],
@@ -77,6 +77,7 @@ const sr = {
   josSnimaka: 'Još snimaka',
   opisIgraca: 'svi snimci na jednom mestu.',
   mejl: 'Mejl',
+  telefon: 'Telefon',
   kontaktUskoro: 'Kontakt podaci uskoro stižu.',
 };
 
@@ -120,7 +121,7 @@ const en: typeof sr = {
   },
   pozivNaslov: 'Got game footage?',
   pozivTekst: 'Send it over and leave the editing to an experienced editor.',
-  kontaktOpis: 'Send a message on Instagram and say what kind of video you need.',
+  kontaktOpis: 'Get in touch and say what kind of video you need.',
   pisiInstagram: 'Message on Instagram',
   posalji: 'What to send',
   posaljiLista: ['A link to your game footage', 'Player name, sport and jersey number', 'Who the video is for: a club, an agent, a college or social media', 'When you need it', 'If the player is a minor, a parent or the club should write'],
@@ -153,6 +154,7 @@ const en: typeof sr = {
   josSnimaka: 'More videos',
   opisIgraca: 'all videos in one place.',
   mejl: 'Email',
+  telefon: 'Phone',
   kontaktUskoro: 'Contact details are coming soon.',
 };
 
