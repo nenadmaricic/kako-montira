@@ -68,7 +68,7 @@ collections:
         hint: YouTube, Bunny Stream ili direktan .mp4 link.
         pattern: ['^(https://\S+|/\S+\.(mp4|webm))$', Link mora da počinje sa https://]
       - { name: datum, label: Datum, widget: datetime, type: date, format: YYYY-MM-DD }
-      - { name: tip, label: Tip, widget: select, options: [Highlights, Mixtape, Utakmica, Sezona], default: Highlights }
+      - { name: tip, label: Tip, widget: select, options: [Highlights, Najbolji trenuci, Mixtape, Utakmica, Sezona], default: Highlights, hint: 'Utakmica je snimak cele utakmice. Kratak isečak ide u Najbolje trenutke.' }
       - { name: trajanje, label: Trajanje, widget: string, required: false, hint: 'Na primer 4:55 ili 1:18:30.', pattern: ['^(\d+:)?\d{1,2}:\d{2}$', 'Upiši kao 4:55 ili 1:18:30'] }
       - { name: kadar, label: Kadar slike (0-100), widget: number, value_type: int, min: 0, max: 100, required: false, hint: 'Gde je igrač na sličici: 0 je levo, 50 sredina, 100 desno.' }
       - { name: izdvojen, label: Izdvojen na početnoj, widget: boolean, default: false, required: false, hint: 'Izdvojeni snimci idu prvi u velikom klizaču na početnoj.' }

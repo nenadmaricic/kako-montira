@@ -13,7 +13,7 @@ const tip = prevedi(podaci.tip, jezik);
 const opis = [!naslov.startsWith(tip) && tip, datum(podaci.datum, jezik)].filter(Boolean).join(', ');
 ---
 
-<li class="snimak">
+<li class="snimak" data-tip={podaci.tip} data-sport={igrac.data.sport} data-datum={podaci.datum.toISOString().slice(0, 10)}>
   <a {...vezaSnimka(snimak, jezik)}>
     <Omot snimak={snimak} />
     {prikaziIgraca && <span class="snimak-igrac">{igrac.data.ime}</span>}

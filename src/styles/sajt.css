@@ -182,7 +182,18 @@ a:hover > .snimak-naslov { text-decoration: underline; text-underline-offset: 0.
 .filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 1rem; margin-bottom: 1.25rem; padding: 1rem; background: var(--tabla); border-radius: 6px; }
 .filter label { display: grid; gap: 0.25rem; font-weight: 650; }
 .filter input, .filter select { font: inherit; font-weight: 400; width: 100%; height: 48px; padding: 0 0.75rem; border: 1px solid #6f7fb0; border-radius: 4px; background: var(--noc); color: inherit; }
-#broj-igraca { margin-bottom: 1rem; }
+#broj-igraca, #broj-snimaka { margin-bottom: 1rem; }
+
+@media (min-width: 62rem) { .filter-snimaka { grid-template-columns: 1fr 11rem 11rem; align-items: end; } }
+.filter fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; grid-column: 1 / -1; }
+@media (min-width: 62rem) { .filter-snimaka fieldset { grid-column: auto; } }
+.filter legend { font-weight: 650; margin-bottom: 0.25rem; padding: 0; }
+.filter .cip { display: block; position: relative; }
+.cip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cip span { display: grid; place-items: center; min-height: 48px; padding: 0 1rem; border: 1px solid #6f7fb0; border-radius: 4px; }
+.cip:hover span { border-color: var(--bela); }
+.cip input:checked + span { background: var(--crvena); border-color: var(--crvena); }
+.cip input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
 
 /* Profil */
 .profil { background: var(--boja); }

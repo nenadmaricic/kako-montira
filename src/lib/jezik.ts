@@ -1,3 +1,4 @@
+import type { Tip } from './liste.ts';
 import { mnozina } from './tekst.ts';
 
 export const JEZICI = ['sr', 'en'] as const;
@@ -38,6 +39,13 @@ const sr = {
   nemaIgraca: 'Nema igrača za ovaj izbor.',
   ponisti: 'Poništi filtere',
   nemaSnimaka: 'Još nema snimaka.',
+  nemaZaIzbor: 'Nema snimaka za ovaj izbor.',
+  sve: 'Sve',
+  aktuelno: 'Aktuelno',
+  vrsta: 'Vrsta snimka',
+  redosled: 'Redosled',
+  najnovije: 'Najnovije prvo',
+  najstarije: 'Najstarije prvo',
   josSnimaka: 'Još snimaka',
   opisIgraca: 'svi snimci na jednom mestu.',
   mejl: 'Mejl',
@@ -79,6 +87,13 @@ const en: typeof sr = {
   nemaIgraca: 'No players match these filters.',
   ponisti: 'Clear filters',
   nemaSnimaka: 'No videos yet.',
+  nemaZaIzbor: 'No videos match these filters.',
+  sve: 'All',
+  aktuelno: 'Recent',
+  vrsta: 'Type',
+  redosled: 'Order',
+  najnovije: 'Newest first',
+  najstarije: 'Oldest first',
   josSnimaka: 'More videos',
   opisIgraca: 'all videos in one place.',
   mejl: 'Email',
@@ -107,9 +122,16 @@ export const PREVOD: Record<string, string> = {
   'Vezni red': 'Midfielder',
   Napad: 'Forward',
   Highlights: 'Highlights',
+  'Najbolji trenuci': 'Best moments',
   Mixtape: 'Mixtape',
   Utakmica: 'Game',
   Sezona: 'Season',
+};
+
+/** Natpisi na dugmadima filtera, u množini. */
+export const NAZIV_GRUPE: Record<Jezik, Record<Tip, string>> = {
+  sr: { Highlights: 'Highlights', 'Najbolji trenuci': 'Najbolji trenuci', Mixtape: 'Mixtape', Utakmica: 'Cele utakmice', Sezona: 'Sezone' },
+  en: { Highlights: 'Highlights', 'Najbolji trenuci': 'Best moments', Mixtape: 'Mixtapes', Utakmica: 'Full games', Sezona: 'Seasons' },
 };
 
 export const prevedi = (vrednost: string, jezik: Jezik): string => (jezik === 'en' ? (PREVOD[vrednost] ?? vrednost) : vrednost);
