@@ -1,9 +1,13 @@
 ---
+import KarticaIgraca from '../../../components/KarticaIgraca.astro';
 import KarticaSnimka from '../../../components/KarticaSnimka.astro';
+import Omot from '../../../components/Omot.astro';
+import Poziv from '../../../components/Poziv.astro';
 import Slicica from '../../../components/Slicica.astro';
+import Traka from '../../../components/Traka.astro';
 import Osnova from '../../../layouts/Osnova.astro';
 import { prevedi, TEKST } from '../../../lib/jezik.ts';
-import { deloviImena, jezikStranice, PREFIKSI, sviIgraci, sviSnimci, url } from '../../../lib/podaci.ts';
+import { deloviImena, jezikStranice, naslovSnimka, PREFIKSI, put, sviIgraci, sviSnimci, url, vezaSnimka } from '../../../lib/podaci.ts';
 
 export async function getStaticPaths() {
   const [igraci, snimci] = await Promise.all([sviIgraci(), sviSnimci()]);
@@ -16,8 +20,8 @@ const jezik = jezikStranice(Astro.url);
 const t = TEKST[jezik];
 const { igrac, snimci } = Astro.props;
 const { ime, sport, broj, klub, pozicija, visina, godiste, slika } = igrac.data;
-const sSnimka = snimci.find((s) => s.video.slika)?.video.slika;
 const [imeIgraca, prezime] = deloviImena(ime);
+const [glavni, ...ostali] = snimci;
 const podaci: [string, string | number | undefined][] = [
   [t.sport, prevedi(sport, jezik)],
   [t.pozicija, pozicija && prevedi(pozicija, jezik)],
@@ -26,9 +30,14 @@ const podaci: [string, string | number | undefined][] = [
   [t.godiste, godiste],
   [t.broj, broj],
 ];
+
+// Isti sport, prvo ista pozicija, zatim oni sa najnovijim snimcima.
+const sSnimci = await sviSnimci();
+const drugi = [...new Set([...sSnimci.map((s) => s.igrac), ...(await sviIgraci())])].filter((i) => i.id !== igrac.id && i.data.sport === sport);
+const slicni = [...drugi.filter((i) => pozicija && i.data.pozicija === pozicija), ...drugi.filter((i) => !pozicija || i.data.pozicija !== pozicija)].slice(0, 10);
 ---
 
-<Osnova naslov={ime} opis={`${ime}: ${t.opisIgraca}`} slika={slika ? url(slika) : sSnimka}>
+<Osnova naslov={ime} opis={`${ime}: ${t.opisIgraca}`} slika={slika ? url(slika) : glavni?.video.slika}>
   <section class="profil" data-boja={sport}>
     <div class="okvir">
       <div class="profil-slicica" aria-hidden="true"><Slicica igrac={igrac} snimci={snimci} velika /></div>
@@ -36,12 +45,25 @@ const podaci: [string, string | number | undefined][] = [
         <h1><span>{imeIgraca}</span> {prezime}</h1>
         <dl>{podaci.filter(([, v]) => v !== undefined).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </div>
+      {glavni && (
+        <a class="profil-snimak" {...vezaSnimka(glavni, jezik)}>
+          <Omot snimak={glavni} />
+          <span><strong>{naslovSnimka(glavni, jezik)}</strong> {t.najnovijiSnimak}</span>
+        </a>
+      )}
     </div>
   </section>
-  <section class="okvir blok">
-    <h2>{t.snimci}</h2>
-    {snimci.length > 0
-      ? <ul class="mreza-snimaka">{snimci.map((s) => <KarticaSnimka snimak={s} prikaziIgraca={false} />)}</ul>
-      : <p class="prazno">{t.nemaSnimaka}</p>}
-  </section>
+  {ostali.length > 0 && (
+    <section class="okvir blok">
+      <h2>{t.josSnimaka}</h2>
+      <ul class="mreza-snimaka">{ostali.map((s) => <KarticaSnimka snimak={s} prikaziIgraca={false} />)}</ul>
+    </section>
+  )}
+  {!glavni && <p class="okvir prazno">{t.nemaSnimaka}</p>}
+  {slicni.length > 0 && (
+    <Traka naslov={t.slicni} link={`${put('/igraci/', jezik)}?sport=${encodeURIComponent(sport)}`} linkTekst={t.prikaziSve} klasa="traka-igraca" svetla>
+      {slicni.map((i) => <KarticaIgraca igrac={i} snimci={sSnimci.filter((s) => s.igrac.id === i.id)} />)}
+    </Traka>
+  )}
+  <Poziv />
 </Osnova>

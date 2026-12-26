@@ -16,5 +16,9 @@ test('svaki sport, pozicija i tip ima engleski prevod', () => {
 });
 
 test('nijedan tekst interfejsa nije prazan', () => {
-  for (const jezik of JEZICI) for (const [kljuc, tekst] of Object.entries(TEKST[jezik])) assert.ok(tekst, `${jezik}.${kljuc}`);
+  const proveri = (vrednost: unknown, putanja: string): void => {
+    if (typeof vrednost === 'string') assert.ok(vrednost.trim(), putanja);
+    else for (const [kljuc, v] of Object.entries(vrednost as object)) proveri(v, `${putanja}.${kljuc}`);
+  };
+  for (const jezik of JEZICI) proveri(TEKST[jezik], jezik);
 });

@@ -3,12 +3,12 @@ import { TEKST } from '../lib/jezik.ts';
 import { jezikStranice } from '../lib/podaci.ts';
 
 // Red kartica koji se lista prstom, točkićem ili strelicama.
-interface Props { naslov: string; link: string; linkTekst: string; klasa: string }
-const { naslov, link, linkTekst, klasa } = Astro.props;
+interface Props { naslov: string; link: string; linkTekst: string; klasa: string; svetla?: boolean }
+const { naslov, link, linkTekst, klasa, svetla = false } = Astro.props;
 const t = TEKST[jezikStranice(Astro.url)];
 ---
 
-<section class="blok red">
+<section class:list={['blok red', { svetlo: svetla }]}>
   <div class="okvir blok-vrh">
     <h2>{naslov}</h2>
     <a href={link}>{linkTekst}</a>
