@@ -10,7 +10,7 @@ backend:
     uploadMedia: 'sadržaj: dodata slika "{{path}}"'
     deleteMedia: 'sadržaj: obrisana slika "{{path}}"'
 
-app_title: Kako montira
+app_title: Ssporthighlights
 site_url: https://nenadmaricic.github.io
 display_url: https://nenadmaricic.github.io/kako-montira/
 media_folder: public/uploads
