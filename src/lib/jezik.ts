@@ -1,6 +1,8 @@
 import type { Tip } from './liste.ts';
 import { mnozina } from './tekst.ts';
 
+export const IME_SAJTA = 'Ssporthighlights';
+
 export const JEZICI = ['sr', 'en'] as const;
 export type Jezik = (typeof JEZICI)[number];
 

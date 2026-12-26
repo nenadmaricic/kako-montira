@@ -3,7 +3,7 @@ import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/sofia-sans-extra-condensed';
 import '@fontsource-variable/sofia-sans-extra-condensed/wght-italic.css';
 import '../styles/sajt.css';
-import { TEKST } from '../lib/jezik.ts';
+import { IME_SAJTA, TEKST } from '../lib/jezik.ts';
 import { instagramIme, jezikStranice, put, url } from '../lib/podaci.ts';
 import { podesavanja } from '../lib/podesavanja.ts';
 
@@ -11,7 +11,7 @@ interface Props { naslov?: string; opis?: string; slika?: string }
 const jezik = jezikStranice(Astro.url);
 const t = TEKST[jezik];
 const { naslov, opis = (jezik === 'en' && podesavanja.opisEn) || podesavanja.opis, slika } = Astro.props;
-const pun = naslov ? `${naslov} | Kako montira` : 'Kako montira';
+const pun = naslov ? `${naslov} | ${IME_SAJTA}` : IME_SAJTA;
 const ovde = Astro.url.pathname;
 // Ista stranica na drugom jeziku. Stranica 404 postoji samo jednom, pa vodi na početnu.
 const drugi = jezik === 'en' ? 'sr' : 'en';
@@ -46,14 +46,14 @@ const verzija = process.env.VERZIJA;
         <link rel="alternate" hreflang="en" href={new URL(jezik === 'en' ? ovde : naDrugom, Astro.site)} />
       </>
     )}
-    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="icon" type="image/png" href={url('/favicon.png')} />
     <meta name="theme-color" content="#0b0f17" />
   </head>
   <body>
     <a class="preskoci" href="#sadrzaj">{t.preskoci}</a>
     <header class="zaglavlje">
       <div class="okvir">
-        <a class="logo" href={put('/', jezik)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>Kako montira</a>
+        <a class="logo" href={put('/', jezik)}><img src={url('/logo.webp')} alt="" width="480" height="289" /><span>{IME_SAJTA}</span></a>
         <nav aria-label={t.glavniMeni}>
           {meni.map(([ime, putanja]) => (
             <a href={putanja} class:list={{ 'samo-siroko': ime === t.oMeni }} aria-current={ovde === putanja ? 'page' : ovde.startsWith(putanja) ? 'true' : undefined}>{ime}</a>
@@ -67,7 +67,7 @@ const verzija = process.env.VERZIJA;
     <main id="sadrzaj"><slot /></main>
     <footer class="podnozje">
       <div class="okvir">
-        <div><span class="logo">Kako montira</span><p>{(jezik === 'en' && podesavanja.opisEn) || podesavanja.opis}</p></div>
+        <div><img class="logo-veliki" src={url('/logo.webp')} alt={IME_SAJTA} width="480" height="289" loading="lazy" /><p>{(jezik === 'en' && podesavanja.opisEn) || podesavanja.opis}</p></div>
         <ul>{[...meni, [t.kontakt, kontakt]].map(([ime, putanja]) => <li><a href={putanja}>{ime}</a></li>)}</ul>
         <ul>
           {podesavanja.telefon && <li><a href={`tel:${podesavanja.telefon.replace(/[^+\d]/g, '')}`}>{podesavanja.telefon}</a></li>}

@@ -1,3 +1,4 @@
+import { IME_SAJTA } from '../lib/jezik.ts';
 import { saPustanjem } from '../lib/video.ts';
 
 // Klik na snimak otvara plejer preko stranice, a adresa postaje link tog snimka.
@@ -26,7 +27,7 @@ function otvori(link: HTMLAnchorElement) {
   ekran.classList.toggle('vertikalan', vertikalan !== undefined);
   dialog.querySelector('#plejer-naslov')!.textContent = naslov;
   dialog.querySelector('#plejer-igrac')!.textContent = igrac;
-  document.title = `${naslov}, ${igrac} | Kako montira`;
+  document.title = `${naslov}, ${igrac} | ${IME_SAJTA}`;
   if (!dialog.open) dialog.showModal();
 }
 
