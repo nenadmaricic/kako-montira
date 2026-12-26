@@ -29,7 +29,8 @@ jobs:
       - run: npm run check
       - name: Izgradi sajt
         run: |
-          VERZIJA="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+          # Najveći broj verzije, i kad više oznaka stoji na istom commitu
+          VERZIJA="$(git tag --merged HEAD --list 'v*.*.*' --sort=-v:refname | head -1)"
           export VERZIJA
           npm run build
       - uses: actions/configure-pages@v6
