@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/sofia-sans';
 import '@fontsource-variable/sofia-sans-extra-condensed';
+import '@fontsource-variable/sofia-sans-extra-condensed/wght-italic.css';
 import '../styles/sajt.css';
 import { TEKST } from '../lib/jezik.ts';
 import { jezikStranice, put, url } from '../lib/podaci.ts';
@@ -44,13 +45,13 @@ const verzija = process.env.VERZIJA;
       </>
     )}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    <meta name="theme-color" content="#14231d" />
+    <meta name="theme-color" content="#080d1f" />
   </head>
   <body>
     <a class="preskoci" href="#sadrzaj">{t.preskoci}</a>
     <header class="zaglavlje">
       <div class="okvir">
-        <a class="logo" href={put('/', jezik)}>Kako montira</a>
+        <a class="logo" href={put('/', jezik)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>Kako montira</a>
         <nav aria-label={t.glavniMeni}>
           {meni.map(([ime, putanja]) => (
             <a href={putanja} aria-current={ovde === putanja ? 'page' : ovde.startsWith(putanja) ? 'true' : undefined}>{ime}</a>
@@ -76,6 +77,9 @@ const verzija = process.env.VERZIJA;
       </div>
       <div class="plejer-ekran"></div>
     </dialog>
-    <script>import '../scripts/plejer.ts';</script>
+    <script>
+      import '../scripts/plejer.ts';
+      import '../scripts/prikaz.ts';
+    </script>
   </body>
 </html>

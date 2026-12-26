@@ -1,0 +1,22 @@
+---
+import { brojSnimaka, prevedi } from '../lib/jezik.ts';
+import { brojeviUAlbumu, deloviImena, jezikStranice, type Igrac, type Snimak } from '../lib/podaci.ts';
+import SlikaIgraca from './SlikaIgraca.astro';
+
+// Sličica kao iz albuma: beli okvir, broj u albumu i traka sa imenom u boji sporta.
+// Igrač sa izdvojenim snimkom ili sa tri i više snimaka dobija sjajnu sličicu.
+interface Props { igrac: Igrac; snimci: Snimak[]; velika?: boolean }
+const { igrac, snimci, velika = false } = Astro.props;
+const { ime, sport, pozicija } = igrac.data;
+const jezik = jezikStranice(Astro.url);
+const [imeIgraca, prezime] = deloviImena(ime);
+const broj = (await brojeviUAlbumu()).get(igrac.id);
+const sjajna = snimci.length >= 3 || snimci.some((s) => s.podaci.izdvojen);
+---
+
+<span class:list={['slicica', { sjajna, velika }]} data-boja={sport}>
+  <span class="slicica-slika sjaj"><SlikaIgraca igrac={igrac} snimci={snimci} velika={velika} /></span>
+  <span class="slicica-broj">{broj}</span>
+  <span class="slicica-ime"><span>{imeIgraca}</span> {prezime}</span>
+  <span class="slicica-opis"><span>{prevedi(pozicija ?? sport, jezik)}</span> <span>{brojSnimaka(snimci.length, jezik)}</span></span>
+</span>

@@ -32,9 +32,14 @@ const klubovi = [...new Set(igraci.map((i) => i.data.klub).filter((k) => k !== u
       </label>
     </form>
     <p class="sitno" id="broj-igraca" aria-live="polite">{brojIgraca(igraci.length, jezik)}</p>
-    <ul class="mreza-igraca">
-      {igraci.map((i) => <KarticaIgraca igrac={i} snimci={snimci.filter((s) => s.igrac.id === i.id)} />)}
-    </ul>
+    {sportovi.map((sport) => (
+      <section class="strana" data-boja={sport}>
+        <h2>{prevedi(sport, jezik)}</h2>
+        <ul class="mreza-igraca">
+          {igraci.filter((i) => i.data.sport === sport).map((i) => <KarticaIgraca igrac={i} snimci={snimci.filter((s) => s.igrac.id === i.id)} />)}
+        </ul>
+      </section>
+    ))}
     <div id="nema-igraca" class="prazno" hidden>
       <p>{t.nemaIgraca}</p>
       <button type="button">{t.ponisti}</button>

@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Jezik } from './jezik.ts';
+import { SPORTOVI } from './liste.ts';
 import { procitajVideo, type Video } from './video.ts';
 
 export type Igrac = CollectionEntry<'igraci'>;
@@ -25,9 +26,31 @@ export const PREFIKSI = [undefined, 'en'] as const;
 
 export const naslovSnimka = (s: Snimak, jezik: Jezik): string => (jezik === 'en' && s.podaci.naslovEn) || s.podaci.naslov;
 
+/** Atributi linka koji otvara plejer (vidi scripts/plejer.ts). */
+export const vezaSnimka = (s: Snimak, jezik: Jezik) => ({
+  href: put(`/snimci/${s.id}/`, jezik),
+  'data-snimak': s.video.vrsta,
+  'data-src': s.video.src,
+  'data-naslov': naslovSnimka(s, jezik),
+  'data-igrac': s.igrac.data.ime,
+  'data-vertikalan': s.video.vertikalan ? '' : undefined,
+});
+
+/** "Vuk Krivokapić" -> ["Vuk", "Krivokapić"], za prikaz sa velikim prezimenom. */
+export const deloviImena = (ime: string): [string, string] => {
+  const i = ime.lastIndexOf(' ');
+  return i < 0 ? ['', ime] : [ime.slice(0, i), ime.slice(i + 1)];
+};
+
 export async function sviIgraci(): Promise<Igrac[]> {
   const igraci = await getCollection('igraci');
   return igraci.sort((a, b) => a.data.ime.localeCompare(b.data.ime, 'sr-Latn'));
+}
+
+/** Redni broj sličice: album ide po sportovima, a unutar sporta po imenu. */
+export async function brojeviUAlbumu(): Promise<Map<string, number>> {
+  const igraci = await sviIgraci();
+  return new Map(SPORTOVI.flatMap((sport) => igraci.filter((i) => i.data.sport === sport)).map((i, n) => [i.id, n + 1]));
 }
 
 /** Svi snimci, najnoviji prvi. */
@@ -50,6 +73,7 @@ export async function sviSnimci(): Promise<Snimak[]> {
         ...video,
         src: url(video.src),
         slika: data.slika ? url(data.slika) : video.slika,
+        velika: data.slika ? undefined : video.velika,
         vertikalan: video.vertikalan || data.vertikalan,
       },
     });

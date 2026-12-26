@@ -1,6 +1,6 @@
 export type Video =
-  | { vrsta: 'iframe'; src: string; slika?: string; vertikalan: boolean }
-  | { vrsta: 'fajl'; src: string; slika?: string; vertikalan: boolean };
+  | { vrsta: 'iframe'; src: string; slika?: string; velika?: string; vertikalan: boolean }
+  | { vrsta: 'fajl'; src: string; slika?: string; velika?: string; vertikalan: boolean };
 
 const YT_ID = /^[\w-]{11}$/;
 
@@ -33,6 +33,7 @@ export function procitajVideo(link: string): Video | null {
       vrsta: 'iframe',
       src: `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
       slika: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+      velika: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
       vertikalan: kratak,
     };
   }
