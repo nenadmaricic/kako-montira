@@ -73,8 +73,10 @@ a:hover > .snimak-naslov, a:hover > .igrac-ime { text-decoration: underline; tex
 .mreza-igraca { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 13rem), 1fr)); gap: 2rem 1.25rem; }
 .igrac-slika { display: block; aspect-ratio: 1; overflow: hidden; background: var(--teren); }
 .igrac-slika img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* YouTube sličica 4:3 ima crne trake gore i dole; uvećanje ih seče. */
+.igrac-slika .sa-snimka { object-position: center; transform: scale(1.36); }
 
-.filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
 .filter label { display: grid; gap: 0.25rem; font-weight: 650; }
 .filter input, .filter select { font: inherit; font-weight: 400; width: 100%; height: 48px; padding: 0 0.75rem; border: 1px solid var(--siva); border-radius: 4px; background: #fff; color: inherit; }
 #broj-igraca { margin-bottom: 1.25rem; }

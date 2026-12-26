@@ -4,17 +4,18 @@ const forma = document.querySelector<HTMLFormElement>('#filter')!;
 const kartice = [...document.querySelectorAll<HTMLElement>('.igrac')];
 const broj = document.querySelector('#broj-igraca')!;
 const prazno = document.querySelector<HTMLElement>('#nema-igraca')!;
-const POLJA = ['ime', 'pozicija', 'klub'] as const;
+const POLJA = ['ime', 'sport', 'pozicija', 'klub'] as const;
 const polje = (ime: string) => forma.elements.namedItem(ime) as HTMLInputElement | HTMLSelectElement;
 
 function primeni() {
   const ime = zaPretragu(polje('ime').value);
+  const sport = polje('sport').value;
   const pozicija = polje('pozicija').value;
   const klub = polje('klub').value;
   let vidljivih = 0;
   for (const k of kartice) {
     const d = k.dataset;
-    k.hidden = !(d.ime!.includes(ime) && (!pozicija || d.pozicija === pozicija) && (!klub || d.klub === klub));
+    k.hidden = !(d.ime!.includes(ime) && (!sport || d.sport === sport) && (!pozicija || d.pozicija === pozicija) && (!klub || d.klub === klub));
     if (!k.hidden) vidljivih++;
   }
   broj.textContent = mnozina(vidljivih, 'igrač', 'igrača', 'igrača');

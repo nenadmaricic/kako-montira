@@ -10,6 +10,6 @@ const { video, igrac } = snimak;
 <span class="omot">
   {video.slika
     ? <img src={video.slika} alt="" loading={odmah ? 'eager' : 'lazy'} />
-    : <Teren pozicija={igrac.data.pozicija} broj={igrac.data.broj} siroki />}
+    : <Teren sport={igrac.data.sport} pozicija={igrac.data.pozicija} broj={igrac.data.broj} siroki />}
   <svg class="pusti" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 12v24l20-12z" /></svg>
 </span>

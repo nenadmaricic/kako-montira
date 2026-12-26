@@ -9,7 +9,8 @@ import { podesavanja } from '../lib/podesavanja.ts';
 const [igraci, snimci] = await Promise.all([sviIgraci(), sviSnimci()]);
 const glavni = snimci.find((s) => s.podaci.izdvojen) ?? snimci[0];
 const najnoviji = snimci.filter((s) => s !== glavni).slice(0, 6);
-const naPocetnoj = igraci.slice(0, 12);
+// Prvo igrači sa najnovijim snimcima, zatim oni bez snimaka.
+const naPocetnoj = [...new Set([...snimci.map((s) => s.igrac), ...igraci])].slice(0, 12);
 ---
 
 <Osnova>
@@ -46,7 +47,7 @@ const naPocetnoj = igraci.slice(0, 12);
   <section class="okvir blok">
     <div class="blok-vrh"><h2>Igrači</h2><a href={url('/igraci/')}>Svi igrači</a></div>
     <ul class="mreza-igraca">
-      {naPocetnoj.map((i) => <KarticaIgraca igrac={i} brojSnimaka={snimci.filter((s) => s.igrac.id === i.id).length} />)}
+      {naPocetnoj.map((i) => <KarticaIgraca igrac={i} snimci={snimci.filter((s) => s.igrac.id === i.id)} />)}
     </ul>
   </section>
 </Osnova>

@@ -1,6 +1,6 @@
 # Kako montira
 
-Album košarkaških video montaža, složen po igraču. Sajt: https://nenadmaricic.github.io/kako-montira/
+Album sportskih video montaža, složen po igraču. Sajt: https://nenadmaricic.github.io/kako-montira/
 
 ## Pokretanje na računaru
 

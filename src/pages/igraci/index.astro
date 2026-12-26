@@ -1,11 +1,14 @@
 ---
 import KarticaIgraca from '../../components/KarticaIgraca.astro';
 import Osnova from '../../layouts/Osnova.astro';
-import { POZICIJE } from '../../lib/liste.ts';
+import { POZICIJE, SPORTOVI } from '../../lib/liste.ts';
 import { sviIgraci, sviSnimci } from '../../lib/podaci.ts';
 import { mnozina } from '../../lib/tekst.ts';
 
 const [igraci, snimci] = await Promise.all([sviIgraci(), sviSnimci()]);
+// U filterima su samo vrednosti koje neko od igrača zaista ima.
+const sportovi = SPORTOVI.filter((s) => igraci.some((i) => i.data.sport === s));
+const pozicije = POZICIJE.filter((p) => igraci.some((i) => i.data.pozicija === p));
 const klubovi = [...new Set(igraci.map((i) => i.data.klub).filter((k) => k !== undefined))].sort((a, b) => a.localeCompare(b, 'sr-Latn'));
 ---
 
@@ -14,8 +17,11 @@ const klubovi = [...new Set(igraci.map((i) => i.data.klub).filter((k) => k !== u
     <h1>Igrači</h1>
     <form id="filter" class="filter" role="search" hidden>
       <label>Ime <input type="search" name="ime" autocomplete="off" /></label>
+      <label>Sport
+        <select name="sport"><option value="">Svi sportovi</option>{sportovi.map((s) => <option>{s}</option>)}</select>
+      </label>
       <label>Pozicija
-        <select name="pozicija"><option value="">Sve pozicije</option>{POZICIJE.map((p) => <option>{p}</option>)}</select>
+        <select name="pozicija"><option value="">Sve pozicije</option>{pozicije.map((p) => <option>{p}</option>)}</select>
       </label>
       <label>Klub
         <select name="klub"><option value="">Svi klubovi</option>{klubovi.map((k) => <option>{k}</option>)}</select>
@@ -23,7 +29,7 @@ const klubovi = [...new Set(igraci.map((i) => i.data.klub).filter((k) => k !== u
     </form>
     <p class="sitno" id="broj-igraca" aria-live="polite">{mnozina(igraci.length, 'igrač', 'igrača', 'igrača')}</p>
     <ul class="mreza-igraca">
-      {igraci.map((i) => <KarticaIgraca igrac={i} brojSnimaka={snimci.filter((s) => s.igrac.id === i.id).length} />)}
+      {igraci.map((i) => <KarticaIgraca igrac={i} snimci={snimci.filter((s) => s.igrac.id === i.id)} />)}
     </ul>
     <div id="nema-igraca" class="prazno" hidden>
       <p>Nema igrača za ovaj izbor.</p>

@@ -38,7 +38,8 @@ collections:
     sortable_fields: [ime, klub]
     fields:
       - { name: ime, label: Ime i prezime, widget: string }
-      - { name: pozicija, label: Pozicija, widget: select, options: [Plejmejker, Bek šuter, Krilo, Krilni centar, Centar] }
+      - { name: sport, label: Sport, widget: select, options: [Košarka, Fudbal, Rukomet, Vaterpolo, Odbojka, Tenis, Boks, Drugo], default: Košarka }
+      - { name: pozicija, label: Pozicija, widget: select, options: [Plejmejker, Bek šuter, Krilo, Krilni centar, Centar, Golman, Odbrana, Vezni red, Napad], required: false }
       - { name: klub, label: Klub, widget: string, required: false }
       - { name: broj, label: Broj dresa, widget: number, value_type: int, min: 0, max: 99, required: false }
       - { name: visina, label: Visina (cm), widget: number, value_type: int, min: 100, max: 250, required: false }
@@ -66,7 +67,7 @@ collections:
         hint: YouTube, Bunny Stream ili direktan .mp4 link.
         pattern: ['^(https://\S+|/\S+\.(mp4|webm))$', Link mora da počinje sa https://]
       - { name: datum, label: Datum, widget: datetime, type: date, format: YYYY-MM-DD }
-      - { name: tip, label: Tip, widget: select, options: [Mixtape, Utakmica, Sezona], default: Mixtape }
+      - { name: tip, label: Tip, widget: select, options: [Highlights, Mixtape, Utakmica, Sezona], default: Highlights }
       - { name: izdvojen, label: Izdvojen na početnoj, widget: boolean, default: false, required: false, hint: 'Ako je izdvojeno više snimaka, prikazuje se najnoviji.' }
       - { name: vertikalan, label: Vertikalan snimak (za telefon), widget: boolean, default: false, required: false }
       - { name: slika, label: Naslovna slika, widget: image, required: false, hint: 'Nije potrebna za YouTube snimke.' }

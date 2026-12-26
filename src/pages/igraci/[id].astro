@@ -12,8 +12,10 @@ export async function getStaticPaths() {
   }));
 }
 const { igrac, snimci } = Astro.props;
-const { ime, broj, klub, pozicija, visina, godiste, slika } = igrac.data;
+const { ime, sport, broj, klub, pozicija, visina, godiste, slika } = igrac.data;
+const sSnimka = snimci.find((s) => s.video.slika)?.video.slika;
 const podaci: [string, string | number | undefined][] = [
+  ['Sport', sport],
   ['Pozicija', pozicija],
   ['Klub', klub],
   ['Visina', visina && `${visina} cm`],
@@ -22,10 +24,10 @@ const podaci: [string, string | number | undefined][] = [
 ];
 ---
 
-<Osnova naslov={ime} opis={`${ime}: svi snimci na jednom mestu.`} slika={slika && url(slika)}>
+<Osnova naslov={ime} opis={`${ime}: svi snimci na jednom mestu.`} slika={slika ? url(slika) : sSnimka}>
   <section class="profil">
     <div class="okvir">
-      <div class="igrac-slika">{slika ? <img src={url(slika)} alt={ime} /> : <Teren pozicija={pozicija} broj={broj} />}</div>
+      <div class="igrac-slika">{slika || sSnimka ? <img class:list={{ 'sa-snimka': !slika }} src={slika ? url(slika) : sSnimka} alt={slika ? ime : ''} /> : <Teren sport={sport} pozicija={pozicija} broj={broj} />}</div>
       <div>
         <h1>{ime}</h1>
         <dl>{podaci.filter(([, v]) => v !== undefined).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

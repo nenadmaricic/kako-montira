@@ -1,20 +1,23 @@
 ---
-import { url, type Igrac } from '../lib/podaci.ts';
+import { url, type Igrac, type Snimak } from '../lib/podaci.ts';
 import { mnozina, zaPretragu } from '../lib/tekst.ts';
 import Teren from './Teren.astro';
 
-interface Props { igrac: Igrac; brojSnimaka: number }
-const { igrac, brojSnimaka } = Astro.props;
-const { ime, klub, pozicija, broj, slika } = igrac.data;
+interface Props { igrac: Igrac; snimci: Snimak[] }
+const { igrac, snimci } = Astro.props;
+const { ime, sport, klub, pozicija, broj, slika } = igrac.data;
+const opis = [sport, pozicija, klub].filter(Boolean).join(', ');
+// Bez slike igrača koristi se sličica najnovijeg snimka.
+const sSnimka = snimci.find((s) => s.video.slika)?.video.slika;
 ---
 
-<li class="igrac" data-ime={zaPretragu(ime)} data-klub={klub ?? ''} data-pozicija={pozicija}>
+<li class="igrac" data-ime={zaPretragu(ime)} data-sport={sport} data-klub={klub ?? ''} data-pozicija={pozicija ?? ''}>
   <a href={url(`/igraci/${igrac.id}/`)}>
     <span class="igrac-slika">
-      {slika ? <img src={url(slika)} alt="" loading="lazy" /> : <Teren pozicija={pozicija} broj={broj} />}
+      {slika || sSnimka ? <img class:list={{ 'sa-snimka': !slika }} src={slika ? url(slika) : sSnimka} alt="" loading="lazy" /> : <Teren sport={sport} pozicija={pozicija} broj={broj} />}
     </span>
     <span class="igrac-ime">{ime}</span>
-    <span class="sitno">{[pozicija, klub].filter(Boolean).join(', ')}</span>
-    <span class="sitno">{mnozina(brojSnimaka, 'snimak', 'snimka', 'snimaka')}</span>
+    <span class="sitno">{opis}</span>
+    <span class="sitno">{mnozina(snimci.length, 'snimak', 'snimka', 'snimaka')}</span>
   </a>
 </li>
