@@ -1,8 +1,9 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/sofia-sans-extra-condensed';
-import '@fontsource-variable/sofia-sans-extra-condensed/wght-italic.css';
+import '@fontsource-variable/archivo/wdth-italic.css';
 import '../styles/sajt.css';
+import Ikona from '../components/Ikona.astro';
+import Znak from '../components/Znak.astro';
 import { IME_SAJTA, TEKST } from '../lib/jezik.ts';
 import { instagramIme, jezikStranice, put, url } from '../lib/podaci.ts';
 import { podesavanja } from '../lib/podesavanja.ts';
@@ -47,19 +48,20 @@ const verzija = process.env.VERZIJA;
       </>
     )}
     <link rel="icon" type="image/png" href={url('/favicon.png')} />
-    <meta name="theme-color" content="#0b0f17" />
+    <meta name="theme-color" content="#ffffff" />
   </head>
   <body>
     <a class="preskoci" href="#sadrzaj">{t.preskoci}</a>
     <header class="zaglavlje">
       <div class="okvir">
-        <a class="logo" href={put('/', jezik)}><img src={url('/logo.webp')} alt="" width="480" height="289" /><span>{IME_SAJTA}</span></a>
+        <a class="logo" href={put('/', jezik)}><Znak /></a>
         <nav aria-label={t.glavniMeni}>
           {meni.map(([ime, putanja]) => (
             <a href={putanja} class:list={{ 'samo-siroko': ime === t.oMeni }} aria-current={ovde === putanja ? 'page' : ovde.startsWith(putanja) ? 'true' : undefined}>{ime}</a>
           ))}
-          <a class="dugme" href={kontakt} aria-current={ovde === kontakt ? 'page' : undefined}>{t.naruci}</a>
-          <a class="jezik" href={naDrugom} hreflang={drugi} lang={drugi === 'sr' ? 'sr-Latn' : 'en'} aria-label={t.drugiJezik}>{drugi.toUpperCase()}</a>
+          <a class="samo-veliko" href={kontakt} aria-current={ovde === kontakt ? 'page' : undefined}>{t.kontakt}</a>
+          <a class="dugme" href={kontakt}>{t.naruci}</a>
+          <a class="jezik" href={naDrugom} hreflang={drugi} lang={drugi === 'sr' ? 'sr-Latn' : 'en'} aria-label={t.drugiJezik}><span class:list={{ ovaj: jezik === 'sr' }}>SR</span><span class:list={{ ovaj: jezik === 'en' }}>EN</span></a>
         </nav>
       </div>
     </header>
@@ -67,13 +69,14 @@ const verzija = process.env.VERZIJA;
     <main id="sadrzaj"><slot /></main>
     <footer class="podnozje">
       <div class="okvir">
-        <div><img class="logo-veliki" src={url('/logo.webp')} alt={IME_SAJTA} width="480" height="289" loading="lazy" /><p>{(jezik === 'en' && podesavanja.opisEn) || podesavanja.opis}</p></div>
+        <a class="logo" href={put('/', jezik)}><Znak /></a>
+        <p class="podnozje-opis">{t.oSajtu}</p>
         <ul>{[...meni, [t.kontakt, kontakt]].map(([ime, putanja]) => <li><a href={putanja}>{ime}</a></li>)}</ul>
         <ul>
-          {podesavanja.telefon && <li><a href={`tel:${podesavanja.telefon.replace(/[^+\d]/g, '')}`}>{podesavanja.telefon}</a></li>}
-          {podesavanja.email && <li><a href={`mailto:${podesavanja.email}`}>{podesavanja.email}</a></li>}
-          {instagram && <li><a href={`https://www.instagram.com/${instagram}/`}>Instagram</a></li>}
-          {podesavanja.youtube && <li><a href={podesavanja.youtube}>YouTube</a></li>}
+          {podesavanja.email && <li><a href={`mailto:${podesavanja.email}`}><Ikona ime="mejl" />{podesavanja.email}</a></li>}
+          {podesavanja.telefon && <li><a href={`tel:${podesavanja.telefon.replace(/[^+\d]/g, '')}`}><Ikona ime="telefon" />{podesavanja.telefon}</a></li>}
+          {instagram && <li><a href={`https://www.instagram.com/${instagram}/`}><Ikona ime="instagram" />Instagram</a></li>}
+          {podesavanja.youtube && <li><a href={podesavanja.youtube}><Ikona ime="youtube" />YouTube</a></li>}
         </ul>
         <p class="sitno">{verzija && `${t.verzija} ${verzija}`}</p>
       </div>

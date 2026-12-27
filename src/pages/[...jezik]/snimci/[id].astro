@@ -36,7 +36,7 @@ const tip = prevedi(podaci.tip, jezik);
   </article>
   {ostali.length > 0 && (
     <section class="okvir blok">
-      <h2>{t.josSnimaka}: {igrac.data.ime}</h2>
+      <h2 class="sa-znakom">{t.josSnimaka}: {igrac.data.ime}</h2>
       <ul class="mreza-snimaka">{ostali.map((s) => <KarticaSnimka snimak={s} prikaziIgraca={false} />)}</ul>
     </section>
   )}

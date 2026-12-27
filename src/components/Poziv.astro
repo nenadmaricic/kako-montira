@@ -1,6 +1,7 @@
 ---
 import { TEKST } from '../lib/jezik.ts';
 import { jezikStranice, put } from '../lib/podaci.ts';
+import Ikona from './Ikona.astro';
 
 // Poziv na saradnju, na dnu početne i profila igrača.
 const jezik = jezikStranice(Astro.url);
@@ -8,8 +9,9 @@ const t = TEKST[jezik];
 ---
 
 <section class="poziv">
+  <svg class="filmska-traka" viewBox="0 0 400 90" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h400v90H0zM8 6v10h14V6zm30 0v10h14V6zm30 0v10h14V6zm30 0v10h14V6zm30 0v10h14V6zm30 0v10h14V6zm30 0v10h14V6zm30 0v10h14V6zm30 0v10h14V6zm30 0v10h14V6zm30 0v10h14V6zm30 0v10h14V6zm30 0v10h14V6zM8 74v10h14V74zm30 0v10h14V74zm30 0v10h14V74zm30 0v10h14V74zm30 0v10h14V74zm30 0v10h14V74zm30 0v10h14V74zm30 0v10h14V74zm30 0v10h14V74zm30 0v10h14V74zm30 0v10h14V74zm30 0v10h14V74zm30 0v10h14V74zM8 22v46h88V22zm98 0v46h88V22zm98 0v46h88V22zm98 0v46h88V22z" /></svg>
   <div class="okvir">
     <div><h2>{t.pozivNaslov}</h2><p>{t.pozivTekst}</p></div>
-    <a class="dugme belo" href={put('/kontakt/', jezik)}>{t.naruci}</a>
+    <a class="dugme belo" href={put('/kontakt/', jezik)}><Ikona ime="pusti" />{t.naruci}</a>
   </div>
 </section>

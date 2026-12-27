@@ -1,0 +1,33 @@
+---
+import { prevedi, TEKST } from '../lib/jezik.ts';
+import { SPORTOVI } from '../lib/liste.ts';
+import { jezikStranice, put, type Igrac } from '../lib/podaci.ts';
+import { podesavanja } from '../lib/podesavanja.ts';
+import Ikona from './Ikona.astro';
+import IkonaSporta from './IkonaSporta.astro';
+
+// Iskustvo u brojkama. Brojevi se upisuju u adminu, jer na sajtu nisu svi radovi.
+interface Props { igraci: Igrac[] }
+const { igraci } = Astro.props;
+const jezik = jezikStranice(Astro.url);
+const t = TEKST[jezik];
+const { brojGodina, brojProjekata, brojSportista } = podesavanja;
+const sportovi = SPORTOVI.filter((s) => s !== 'Drugo' && s !== 'Boks').map((ime) => ({ ime, ima: igraci.some((i) => i.data.sport === ime) }));
+---
+
+<section class="okvir">
+  <div class="brojke">
+    {brojGodina && <div class="brojka glavna"><Ikona ime="kalendar" /><p><strong><b>{brojGodina}</b> {t.godinaIskustva}</strong><span>{t.oblastiRada}</span></p></div>}
+    {brojProjekata && <div class="brojka"><Ikona ime="kamera" /><p><strong>{brojProjekata}</strong><span>{t.videoProjekata}</span></p></div>}
+    {brojSportista && <div class="brojka"><Ikona ime="ekipa" /><p><strong>{brojSportista}</strong><span>{t.sportista}</span></p></div>}
+    <ul class="sportovi">
+      {sportovi.map((s) => (
+        <li data-boja={s.ime}>
+          {s.ima
+            ? <a href={`${put('/igraci/', jezik)}?sport=${encodeURIComponent(s.ime)}`}><IkonaSporta sport={s.ime} />{prevedi(s.ime, jezik)}</a>
+            : <span><IkonaSporta sport={s.ime} />{prevedi(s.ime, jezik)}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

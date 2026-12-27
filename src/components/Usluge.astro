@@ -1,31 +1,22 @@
 ---
 import { TEKST } from '../lib/jezik.ts';
-import { jezikStranice, put, type Snimak } from '../lib/podaci.ts';
+import { jezikStranice, put } from '../lib/podaci.ts';
+import Ikona from './Ikona.astro';
+import Teren from './Teren.astro';
 
-// Ponuda za dve grupe. Slika je sličica stvarnog rada; ako je snimak obrisan, kartica ostaje bez slike.
-interface Props { snimci: Snimak[] }
-const { snimci } = Astro.props;
+// Ponuda za dve grupe: igrače i klubove.
 const jezik = jezikStranice(Astro.url);
 const t = TEKST[jezik];
-const slika = (id: string) => snimci.find((s) => s.id === id)?.video.slika;
-const grupe = [
-  { ...t.zaIgrace, slika: slika('luka-zivkovic-highlights') },
-  { ...t.zaKlubove, slika: slika('aleksa-cupic-highlights-all-star') },
-];
+const grupe = [{ ...t.zaIgrace, ikona: 'pehar' as const }, { ...t.zaKlubove, ikona: 'ekipa' as const }];
 ---
 
-<section class="svetlo blok">
-  <div class="okvir usluge">
-    {grupe.map((g) => (
-      <article>
-        {g.slika && <span class="usluga-slika"><img src={g.slika} alt="" loading="lazy" /></span>}
-        <div>
-          <h2>{g.naslov}</h2>
-          <p>{g.opis}</p>
-          <ul>{g.stavke.map((s) => <li>{s}</li>)}</ul>
-          <a class="dugme" href={put('/kontakt/', jezik)}>{t.naruci}</a>
-        </div>
-      </article>
-    ))}
-  </div>
+<section class="okvir usluge">
+  {grupe.map((g) => (
+    <article>
+      <span class="usluga-teren"><Teren /></span>
+      <div class="usluga-vrh"><Ikona ime={g.ikona} /><div><h2>{g.naslov}</h2><p>{g.opis}</p></div></div>
+      <ul>{g.stavke.map((s) => <li>{s}</li>)}</ul>
+      <a class="dugme" href={put('/kontakt/', jezik)}>{t.naruci}</a>
+    </article>
+  ))}
 </section>

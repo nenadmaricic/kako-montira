@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Jezik } from './jezik.ts';
+import pregledi from '../content/pregledi.json';
 import { podesavanja } from './podesavanja.ts';
-import { SPORTOVI } from './liste.ts';
 import { procitajVideo, type Video } from './video.ts';
 
 export type Igrac = CollectionEntry<'igraci'>;
@@ -50,12 +50,6 @@ export async function sviIgraci(): Promise<Igrac[]> {
   return igraci.sort((a, b) => a.data.ime.localeCompare(b.data.ime, 'sr-Latn'));
 }
 
-/** Redni broj sličice: album ide po sportovima, a unutar sporta po imenu. */
-export async function brojeviUAlbumu(): Promise<Map<string, number>> {
-  const igraci = await sviIgraci();
-  return new Map(SPORTOVI.flatMap((sport) => igraci.filter((i) => i.data.sport === sport)).map((i, n) => [i.id, n + 1]));
-}
-
 /** Svi snimci, najnoviji prvi. */
 export async function sviSnimci(): Promise<Snimak[]> {
   const igraci = new Map((await getCollection('igraci')).map((i) => [i.id, i]));
@@ -87,3 +81,9 @@ export async function sviSnimci(): Promise<Snimak[]> {
 const oblik = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' } as const;
 const format = { sr: new Intl.DateTimeFormat('sr-Latn-RS', oblik), en: new Intl.DateTimeFormat('en-GB', oblik) };
 export const datum = (d: Date, jezik: Jezik): string => format[jezik].format(d);
+
+/** Najgledaniji snimci na YouTube-u (vidi scripts/osvezi-preglede.mjs). */
+export const najgledaniji = (snimci: Snimak[]): Snimak[] => {
+  const broj = (s: Snimak): number => (pregledi as Record<string, number>)[s.id] ?? 0;
+  return [...snimci].sort((a, b) => broj(b) - broj(a));
+};

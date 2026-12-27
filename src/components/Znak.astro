@@ -1,0 +1,9 @@
+---
+import { IME_SAJTA } from '../lib/jezik.ts';
+import { url } from '../lib/podaci.ts';
+
+// Logo i ispisano ime, u zaglavlju i podnožju. Crveno je samo prvo slovo.
+---
+
+<img src={url('/logo.webp')} alt="" width="480" height="289" />
+<span class="znak-ime"><span><b>{IME_SAJTA[0]}</b>{IME_SAJTA.slice(1)}</span><small aria-hidden="true">Sports video production</small></span>

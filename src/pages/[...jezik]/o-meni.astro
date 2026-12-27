@@ -1,4 +1,5 @@
 ---
+import Ikona from '../../components/Ikona.astro';
 import Poziv from '../../components/Poziv.astro';
 import Osnova from '../../layouts/Osnova.astro';
 import { TEKST } from '../../lib/jezik.ts';
@@ -13,6 +14,7 @@ const { ime, slika, iskustvo, uvod, filmovi, oblasti, saradnja } = oMeni(jezik);
 ---
 
 <Osnova naslov={ime ?? t.oMeni} opis={uvod} slika={slika && url(slika)}>
+  <section class="tamno pruga">
   <div class:list={['okvir blok o-meni', { 'sa-slikom': slika }]}>
     <div>
       {ime && <p class="o-meni-ime">{ime}</p>}
@@ -25,15 +27,16 @@ const { ime, slika, iskustvo, uvod, filmovi, oblasti, saradnja } = oMeni(jezik);
     </div>
     {slika && <img src={url(slika)} alt={ime ?? ''} />}
   </div>
+  </section>
 
   {filmovi.length > 0 && (
-    <section class="svetlo blok">
+    <section class="blok">
       <div class="okvir">
-        <h2>{t.nagradjeni}</h2>
+        <h2 class="sa-znakom">{t.nagradjeni}</h2>
         <ul class="filmovi">
           {filmovi.map((f) => (
             <li>
-              {f.nagrada && <p class="nagrada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v2h3v3a5 5 0 0 1-4.4 5A6 6 0 0 1 13 15.9V19h4v2H7v-2h4v-3.1A6 6 0 0 1 7.400 13 5 5 0 0 1 3 8V5h3zm0 4H5v1a3 3 0 0 0 1 2.200zm12 0v3.200A3 3 0 0 0 19 8V7z" /></svg>{f.nagrada}</p>}
+              {f.nagrada && <p class="nagrada"><Ikona ime="pehar" />{f.nagrada}</p>}
               <h3>{f.naziv}</h3>
               <p>{f.opis}</p>
               {(f.imdb || f.vest) && (
@@ -50,8 +53,8 @@ const { ime, slika, iskustvo, uvod, filmovi, oblasti, saradnja } = oMeni(jezik);
   )}
 
   <div class="okvir blok o-radu">
-    {oblasti.length > 0 && <section><h2>{t.staRadim}</h2><ul>{oblasti.map((o) => <li>{o}</li>)}</ul></section>}
-    {saradnja.length > 0 && <section><h2>{t.radioZa}</h2><ul>{saradnja.map((s) => <li>{s}</li>)}</ul></section>}
+    {oblasti.length > 0 && <section><h2 class="sa-znakom">{t.staRadim}</h2><ul>{oblasti.map((o) => <li>{o}</li>)}</ul></section>}
+    {saradnja.length > 0 && <section><h2 class="sa-znakom">{t.radioZa}</h2><ul>{saradnja.map((s) => <li>{s}</li>)}</ul></section>}
   </div>
 
   <Poziv />
