@@ -15,7 +15,7 @@ const instagram = instagramIme();
 <Osnova naslov={t.kontakt} opis={t.kontaktOpis}>
   <div class="okvir blok kontakt">
     <div>
-      <h1>{t.naruci}</h1>
+      <h1 class="sa-znakom">{t.naruci}</h1>
       <p>{t.kontaktOpis}</p>
       <div class="dugmad">
         {instagram && <a class="dugme" href={`https://www.instagram.com/${instagram}/`}>{t.pisiInstagram}</a>}
@@ -29,7 +29,7 @@ const instagram = instagramIme();
       )}
       {!email && !telefon && !instagram && <p>{t.kontaktUskoro}</p>}
     </div>
-    <div class="svetlo posalji">
+    <div class="posalji">
       <h2>{t.posalji}</h2>
       <ul>{t.posaljiLista.map((stavka) => <li>{stavka}</li>)}</ul>
     </div>

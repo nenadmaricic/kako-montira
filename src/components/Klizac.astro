@@ -1,31 +1,32 @@
 ---
 import { TEKST } from '../lib/jezik.ts';
 import { jezikStranice, naslovSnimka, put, vezaSnimka, type Snimak } from '../lib/podaci.ts';
+import Ikona from './Ikona.astro';
 
 // Prvi ekran: ponuda levo, izdvojeni radovi desno. Pozadina prati rad koji je na redu.
-interface Props { naslov?: string; opis?: string; snimci: Snimak[] }
-const { naslov, opis, snimci } = Astro.props;
+interface Props { naslov?: string; istaknuto?: string; opis?: string; snimci: Snimak[] }
+const { naslov, istaknuto, opis, snimci } = Astro.props;
 const jezik = jezikStranice(Astro.url);
 const t = TEKST[jezik];
 ---
 
-<section class="klizac">
+<section class="klizac tamno">
   {snimci.map((s, i) => s.video.slika && (
     <img class:list={['kadar', { aktivan: i === 0 }]} src={s.video.velika ?? s.video.slika} data-rezerva={s.video.velika && s.video.slika} style={`--kadar: ${s.podaci.kadar ?? 50}%`} alt="" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} />
   ))}
   <div class="okvir">
     <div class="ponuda">
-      <h1>{naslov}</h1>
+      <h1>{naslov} {istaknuto && <em>{istaknuto}</em>}</h1>
       <p>{opis}</p>
       <div class="dugmad">
-        <a class="dugme" href={put('/kontakt/', jezik)}>{t.naruci}</a>
-        <a class="dugme obrub" href={put('/snimci/', jezik)}>{t.pogledajRadove}</a>
+        <a class="dugme" href={put('/kontakt/', jezik)}><Ikona ime="pusti" />{t.naruci}</a>
+        <a class="dugme obrub" href={put('/snimci/', jezik)}><Ikona ime="pusti" />{t.pogledajRadove}</a>
       </div>
     </div>
     {snimci.length > 0 && (
       <div class="program">
         <div class="program-vrh">
-          <h2>{t.izdvojeno}</h2>
+          <h2 class="sa-znakom">{t.izdvojeno}</h2>
           <button type="button" class="pauza" data-pauza={t.pauza} data-nastavi={t.nastavi} aria-label={t.pauza} hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M7 5h4v14H7zM13 5h4v14h-4z" /><path class="p2" d="M7 4v16l13-8z" /></svg>
           </button>
@@ -36,7 +37,7 @@ const t = TEKST[jezik];
               <a class:list={['stavka', { aktivan: i === 0 }]} {...vezaSnimka(s, jezik)}>
                 <span class="stavka-slika">
                   {s.video.slika && <img src={s.video.slika} alt="" />}
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+                  <Ikona ime="pusti" />
                 </span>
                 <span class="stavka-tekst"><strong>{s.igrac.data.ime}</strong><span>{naslovSnimka(s, jezik)}</span></span>
                 <span class="stavka-trajanje">{s.podaci.trajanje}</span>

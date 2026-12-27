@@ -18,7 +18,7 @@ const klubovi = [...new Set(igraci.map((i) => i.data.klub).filter((k) => k !== u
 
 <Osnova naslov={t.igraci}>
   <div class="okvir blok">
-    <h1>{t.igraci}</h1>
+    <h1 class="sa-znakom">{t.igraci}</h1>
     <form id="filter" class="filter" role="search" hidden>
       <label>{t.ime} <input type="search" name="ime" autocomplete="off" /></label>
       <label>{t.sport}

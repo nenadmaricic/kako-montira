@@ -1,4 +1,4 @@
-# Ssporthighlights
+# SSportHighlights
 
 Album sportskih video montaža, složen po igraču. Sajt: https://nenadmaricic.github.io/ssporthighlights/
 
@@ -28,11 +28,12 @@ i izaberi "Work with Local Repository". Izmene ostaju lokalno dok ih ne pošalje
 **Snimak.** Otpremi video na YouTube ili Bunny Stream, pa u adminu nalepi link. Posle čuvanja sajt se osvežava za par minuta.
 
 Podaci su u `src/content/`. Mejl, telefon, Instagram, naslov i napomena o probnim podacima su u adminu pod "Podešavanja sajta".
-Tekst, fotografija, nagrade i saradnje sa stranice "O meni" su u adminu pod "O meni".
+Tekst, fotografija, nagrade i saradnje sa stranice "O nama" su u adminu pod "O nama".
 
-**Sličice.** Igrač bez slike dobija sličicu najnovijeg snimka; polje "Kadar slike" pomera isečak levo ili desno.
-Sjajnu sličicu dobija igrač sa izdvojenim snimkom ili sa tri i više snimaka. Broj na sličici je redni broj u albumu
-(po sportu, pa po imenu), zato se menja kad se doda novi igrač.
+**Slike igrača.** Igrač bez slike dobija sličicu najnovijeg snimka; polje "Kadar slike" pomera isečak levo ili desno.
+
+**Početna.** Naslov i brojevi (30+, 270+, 135+) su u adminu pod "Podešavanja sajta". Red "Najgledaniji snimci" ide po
+pregledima sa YouTube-a iz `src/content/pregledi.json`; `npm run pregledi` ih osvežava.
 
 **Jezici.** Srpski je na `/`, engleski na `/en/`. U adminu snimak ima i polje "Naslov na engleskom".
 Tekstovi interfejsa i prevodi sportova i pozicija su u `src/lib/jezik.ts`.

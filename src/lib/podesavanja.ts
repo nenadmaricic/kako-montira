@@ -4,7 +4,12 @@ import podaci from '../content/podesavanja.json';
 export const podesavanja: {
   naslov?: string;
   opis?: string;
+  naslovIstaknut?: string;
   naslovEn?: string;
+  naslovIstaknutEn?: string;
+  brojGodina?: string;
+  brojProjekata?: string;
+  brojSportista?: string;
   opisEn?: string;
   email?: string;
   telefon?: string;

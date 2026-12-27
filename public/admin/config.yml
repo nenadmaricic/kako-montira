@@ -10,7 +10,7 @@ backend:
     uploadMedia: 'sadržaj: dodata slika "{{path}}"'
     deleteMedia: 'sadržaj: obrisana slika "{{path}}"'
 
-app_title: Ssporthighlights
+app_title: SSportHighlights
 site_url: https://nenadmaricic.github.io
 display_url: https://nenadmaricic.github.io/ssporthighlights/
 media_folder: public/uploads
@@ -83,9 +83,14 @@ singletons:
     format: json
     fields:
       - { name: naslov, label: Naslov na početnoj, widget: string }
+      - { name: naslovIstaknut, label: 'Nastavak naslova, crvenim slovima', widget: string, required: false }
       - { name: opis, label: Kratak opis, widget: string }
       - { name: naslovEn, label: Naslov na engleskom, widget: string, required: false }
+      - { name: naslovIstaknutEn, label: Nastavak naslova na engleskom, widget: string, required: false }
       - { name: opisEn, label: Kratak opis na engleskom, widget: string, required: false }
+      - { name: brojGodina, label: 'Godina iskustva, npr. 30+', widget: string, required: false }
+      - { name: brojProjekata, label: 'Video-projekata, npr. 270+', widget: string, required: false }
+      - { name: brojSportista, label: 'Sportista, npr. 135+', widget: string, required: false }
       - { name: email, label: Mejl za kontakt, widget: string, required: false }
       - { name: telefon, label: Telefon za kontakt, widget: string, required: false }
       - { name: instagram, label: Instagram ime (bez @), widget: string, required: false }
@@ -93,7 +98,7 @@ singletons:
       - { name: probniPodaci, label: Prikaži napomenu o probnim podacima, widget: boolean, required: false }
 
   - name: omeni
-    label: O meni
+    label: O nama
     icon: person
     file: src/content/omeni.json
     format: json

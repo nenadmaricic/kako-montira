@@ -1,17 +1,18 @@
 ---
 import { TEKST } from '../lib/jezik.ts';
 import { jezikStranice } from '../lib/podaci.ts';
+import Ikona from './Ikona.astro';
 
 // Red kartica koji se lista prstom, točkićem ili strelicama.
-interface Props { naslov: string; link: string; linkTekst: string; klasa: string; svetla?: boolean }
-const { naslov, link, linkTekst, klasa, svetla = false } = Astro.props;
+interface Props { naslov: string; link: string; linkTekst: string; klasa: string; sara?: boolean }
+const { naslov, link, linkTekst, klasa, sara = false } = Astro.props;
 const t = TEKST[jezikStranice(Astro.url)];
 ---
 
-<section class:list={['blok red', { svetlo: svetla }]}>
+<section class:list={['blok red', { sara }]}>
   <div class="okvir blok-vrh">
-    <h2>{naslov}</h2>
-    <a href={link}>{linkTekst}</a>
+    <h2 class="sa-znakom">{naslov}</h2>
+    <a class="sve" href={link}>{linkTekst}<Ikona ime="desno" /></a>
     <span class="strelice" hidden>
       <button type="button" data-smer="-1" aria-label={`${naslov}: ${t.nazad}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <button type="button" data-smer="1" aria-label={`${naslov}: ${t.napred}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>

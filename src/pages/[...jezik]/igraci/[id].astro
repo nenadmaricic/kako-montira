@@ -38,7 +38,7 @@ const slicni = [...drugi.filter((i) => pozicija && i.data.pozicija === pozicija)
 ---
 
 <Osnova naslov={ime} opis={`${ime}: ${t.opisIgraca}`} slika={slika ? url(slika) : glavni?.video.slika}>
-  <section class="profil" data-boja={sport}>
+  <section class="profil tamno">
     <div class="okvir">
       <div class="profil-slicica" aria-hidden="true"><Slicica igrac={igrac} snimci={snimci} velika /></div>
       <div class="profil-tekst">
@@ -55,13 +55,13 @@ const slicni = [...drugi.filter((i) => pozicija && i.data.pozicija === pozicija)
   </section>
   {ostali.length > 0 && (
     <section class="okvir blok">
-      <h2>{t.josSnimaka}</h2>
+      <h2 class="sa-znakom">{t.josSnimaka}</h2>
       <ul class="mreza-snimaka">{ostali.map((s) => <KarticaSnimka snimak={s} prikaziIgraca={false} />)}</ul>
     </section>
   )}
   {!glavni && <p class="okvir prazno">{t.nemaSnimaka}</p>}
   {slicni.length > 0 && (
-    <Traka naslov={t.slicni} link={`${put('/igraci/', jezik)}?sport=${encodeURIComponent(sport)}`} linkTekst={t.prikaziSve} klasa="traka-igraca" svetla>
+    <Traka naslov={t.slicni} link={`${put('/igraci/', jezik)}?sport=${encodeURIComponent(sport)}`} linkTekst={t.prikaziSve} klasa="traka-igraca" sara>
       {slicni.map((i) => <KarticaIgraca igrac={i} snimci={sSnimci.filter((s) => s.igrac.id === i.id)} />)}
     </Traka>
   )}
