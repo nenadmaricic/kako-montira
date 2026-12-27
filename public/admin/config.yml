@@ -94,6 +94,7 @@ singletons:
       - { name: email, label: Mejl za kontakt, widget: string, required: false }
       - { name: telefon, label: Telefon za kontakt, widget: string, required: false }
       - { name: instagram, label: Instagram ime (bez @), widget: string, required: false }
+      - { name: viber, label: Link za Viber grupu, widget: string, required: false, pattern: ['^https://', 'Link mora da počinje sa https://'] }
       - { name: youtube, label: Link YouTube kanala, widget: string, required: false }
       - { name: probniPodaci, label: Prikaži napomenu o probnim podacima, widget: boolean, required: false }
 

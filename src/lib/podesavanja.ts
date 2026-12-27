@@ -14,6 +14,7 @@ export const podesavanja: {
   email?: string;
   telefon?: string;
   instagram?: string;
+  viber?: string;
   youtube?: string;
   probniPodaci?: boolean;
 } = podaci;
