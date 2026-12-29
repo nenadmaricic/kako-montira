@@ -82,6 +82,7 @@ singletons:
     file: src/content/podesavanja.json
     format: json
     fields:
+      - { name: glavnaSlika, label: Glavna slika na početnoj, widget: image, required: false, hint: 'Položena slika, najbolje 1920 x 1080 piksela. Ako je prazno, smenjuju se slike izdvojenih snimaka.' }
       - { name: naslov, label: Naslov na početnoj, widget: string }
       - { name: naslovIstaknut, label: 'Nastavak naslova, crvenim slovima', widget: string, required: false }
       - { name: opis, label: Kratak opis, widget: string }
