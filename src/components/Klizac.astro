@@ -1,17 +1,19 @@
 ---
 import { TEKST } from '../lib/jezik.ts';
-import { jezikStranice, naslovSnimka, put, vezaSnimka, type Snimak } from '../lib/podaci.ts';
+import { jezikStranice, naslovSnimka, put, url, vezaSnimka, type Snimak } from '../lib/podaci.ts';
 import Ikona from './Ikona.astro';
 
-// Prvi ekran: ponuda levo, izdvojeni radovi desno. Pozadina prati rad koji je na redu.
-interface Props { naslov?: string; istaknuto?: string; opis?: string; snimci: Snimak[] }
-const { naslov, istaknuto, opis, snimci } = Astro.props;
+// Prvi ekran: ponuda levo, izdvojeni radovi desno. Iza je glavna slika iz podešavanja;
+// bez nje pozadina prati rad koji je na redu.
+interface Props { slika?: string; naslov?: string; istaknuto?: string; opis?: string; snimci: Snimak[] }
+const { slika, naslov, istaknuto, opis, snimci } = Astro.props;
 const jezik = jezikStranice(Astro.url);
 const t = TEKST[jezik];
 ---
 
-<section class="klizac tamno">
-  {snimci.map((s, i) => s.video.slika && (
+<section class:list={['klizac', slika ? 'svetao' : 'tamno']}>
+  {slika && <img class="glavna-slika" src={url(slika)} alt="" fetchpriority="high" />}
+  {!slika && snimci.map((s, i) => s.video.slika && (
     <img class:list={['kadar', { aktivan: i === 0 }]} src={s.video.velika ?? s.video.slika} data-rezerva={s.video.velika && s.video.slika} style={`--kadar: ${s.podaci.kadar ?? 50}%`} alt="" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} />
   ))}
   <div class="okvir">
@@ -24,7 +26,7 @@ const t = TEKST[jezik];
       </div>
     </div>
     {snimci.length > 0 && (
-      <div class="program">
+      <div class="program tamno">
         <div class="program-vrh">
           <h2 class="sa-znakom">{t.izdvojeno}</h2>
           <button type="button" class="pauza" data-pauza={t.pauza} data-nastavi={t.nastavi} aria-label={t.pauza} hidden>
@@ -34,7 +36,7 @@ const t = TEKST[jezik];
         <ol>
           {snimci.map((s, i) => (
             <li>
-              <a class:list={['stavka', { aktivan: i === 0 }]} {...vezaSnimka(s, jezik)}>
+              <a class:list={['stavka', { aktivan: !slika && i === 0 }]} {...vezaSnimka(s, jezik)}>
                 <span class="stavka-slika">
                   {s.video.slika && <img src={s.video.slika} alt="" />}
                   <Ikona ime="pusti" />

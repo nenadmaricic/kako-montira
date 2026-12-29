@@ -2,6 +2,7 @@ import podaci from '../content/podesavanja.json';
 
 // Admin izostavlja prazna polja, zato su sva opciona.
 export const podesavanja: {
+  glavnaSlika?: string;
   naslov?: string;
   opis?: string;
   naslovIstaknut?: string;

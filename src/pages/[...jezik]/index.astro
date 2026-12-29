@@ -30,7 +30,7 @@ const naPocetnoj = [...new Set([...poRedu.map((s) => s.igrac), ...igraci])].slic
 ---
 
 <Osnova>
-  <Klizac naslov={naslov} istaknuto={istaknuto} opis={opis} snimci={poRedu.slice(0, 4)} />
+  <Klizac slika={p.glavnaSlika || undefined} naslov={naslov} istaknuto={istaknuto} opis={opis} snimci={poRedu.slice(0, 4)} />
 
   {gledani.length > 0 && (
     <Traka naslov={t.najgledaniji} link={put('/snimci/', jezik)} linkTekst={t.prikaziSve} klasa="traka-snimaka">

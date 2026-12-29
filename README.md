@@ -32,7 +32,7 @@ Tekst, fotografija, nagrade i saradnje sa stranice "O nama" su u adminu pod "O n
 
 **Slike igrača.** Igrač bez slike dobija sličicu najnovijeg snimka; polje "Kadar slike" pomera isečak levo ili desno.
 
-**Početna.** Naslov i brojevi (30+, 270+, 135+) su u adminu pod "Podešavanja sajta". Red "Najgledaniji snimci" ide po
+**Početna.** Glavna slika, naslov i brojevi (30+, 270+, 135+) su u adminu pod "Podešavanja sajta". Red "Najgledaniji snimci" ide po
 pregledima sa YouTube-a iz `src/content/pregledi.json`; `npm run pregledi` ih osvežava.
 
 **Jezici.** Srpski je na `/`, engleski na `/en/`. U adminu snimak ima i polje "Naslov na engleskom".
