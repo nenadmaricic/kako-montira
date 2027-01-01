@@ -149,19 +149,22 @@ a:hover .sjaj::after, a:focus-visible .sjaj::after { transform: translateX(100%)
   .stavka { grid-template-columns: 6rem 1fr auto; }
 }
 /* Sa glavnom slikom prvi ekran je svetao; na užem ekranu slika stoji iznad teksta. */
-.glavna-slika { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 60% 0; }
+.glavna-slika { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 12%; }
 .klizac.svetao::before, .klizac.svetao::after { display: none; }
 .svetao .ponuda em { color: var(--crvena); }
 .svetao .stavka:hover { background: rgb(255 255 255 / 0.14); }
 @media (max-width: 61.99rem) { .klizac.svetao > .okvir { min-height: 0; } }
+@media (min-width: 48rem) and (max-width: 61.99rem) {
+  .klizac.svetao > .okvir { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+}
 @media (min-width: 62rem) {
-  .glavna-slika { position: absolute; inset: 0 0 0 auto; width: 66%; height: 100%; aspect-ratio: auto; mask-image: linear-gradient(to right, transparent, #000 32%); }
-  .klizac.svetao > .okvir { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding-bottom: 1.5rem; }
-  .svetao .ponuda { max-width: 40rem; }
-  .svetao .program { align-self: end; }
-  .svetao ol { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .svetao .stavka { grid-template-columns: 6rem 1fr; }
-  .svetao .stavka-trajanje { display: none; }
+  .klizac.svetao { background: linear-gradient(to right, var(--tlo) 50%, var(--noc) 50%); }
+  .glavna-slika {
+    position: absolute; inset: 0; margin-inline: auto; max-width: 90rem; height: 100%; aspect-ratio: auto;
+    mask-image: linear-gradient(to right, transparent 17%, rgb(0 0 0 / 0.12) 36%, #000 46% 75%, transparent);
+  }
+  .klizac.svetao > .okvir { grid-template-columns: 38% min(34%, 26rem); justify-content: space-between; }
+  .svetao .program { align-self: center; }
 }
 
 /* Iskustvo u brojkama */
